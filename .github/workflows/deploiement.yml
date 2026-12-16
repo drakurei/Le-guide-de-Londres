@@ -30,6 +30,10 @@ jobs:
       - name: Installer les dépendances
         run: npm ci
 
+      # src/generated/ est ignoré par git : il faut le produire avant le contrôle de types.
+      - name: Générer le manifeste d'images
+        run: npm run images
+
       - name: Contrôle (types, tests, build)
         run: npm run controle
 
