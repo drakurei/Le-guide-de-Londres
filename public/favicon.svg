@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
   <title>Londres, le guide</title>
-  <rect width="32" height="32" rx="2" fill="#0A1428"/>
-  <path fill="#F6F1E7" d="M9 4h5v11h9v5H9z"/>
-  <path fill="#C9A24B" d="M9 24h14v1.5H9zM9 27.5h14V29H9z"/>
+  <rect width="32" height="32" rx="7" fill="#0A1428"/>
+  <path fill="#F6F1E7" d="M9.5 5.5h5.5v14.5h8v5H9.5z"/>
+  <rect x="9.5" y="27" width="13.5" height="1.8" rx=".9" fill="#C9A24B"/>
 </svg>
