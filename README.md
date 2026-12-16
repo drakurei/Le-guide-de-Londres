@@ -46,7 +46,7 @@ Voir `docs/CONTENUS.md` : on modifie un JSON de `contenu/`, on relance `npm run 
 Tant que `urlBase` est vide dans `contenu/site.json` (domaine inconnu), toutes les pages sont en `noindex` et `robots.txt` bloque l'exploration. L'aperçu (`npm run build`) est toujours non indexable.
 
 ## Administration et déploiement
-Pas de back-office à l'étape 1. Déploiement : non prévu à ce stade, soumis à l'accord de Jonathan (dépôt, version, environnement). À la mise en ligne : en-têtes HTTP de sécurité, redirections 301 (https, www/apex, barre finale) et vraie réponse 404 à configurer chez l'hébergeur.
+Pas de back-office à l'étape 1. Déploiement : aperçu publié sur GitHub Pages (accord de Jonathan, 16 décembre 2026) par le workflow `.github/workflows/deploiement.yml`, à chaque envoi sur `main` : contrôle complet (types, tests, build d'aperçu), puis adaptation des chemins au sous-chemin du dépôt avec `.github/deploiement/sous-chemin.mjs`. Le site reste en `noindex`. À la mise en ligne définitive : domaine, en-têtes HTTP de sécurité, redirections 301 (https, www/apex, barre finale) et vraie réponse 404 à configurer chez l'hébergeur.
 
 ## Documentation
 - `docs/CONTRATS.md` : contrats gelés en S0 et propriété des fichiers.
