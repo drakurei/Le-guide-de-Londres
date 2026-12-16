@@ -35,7 +35,7 @@ export function IndexRubrique({ ctx, section }: { ctx: ContextePage; section: Se
               <span className="lien-trace">{l.titre}</span>
             </a>
             <span className="toc-pointilles" aria-hidden="true" />
-            <span className="toc-nature etiquette">{l.nature}</span>
+            <span className="toc-nature" aria-hidden="true">→</span>
           </li>
         ))}
       </ol>

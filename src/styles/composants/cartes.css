@@ -204,7 +204,7 @@
   align-self: start;
   writing-mode: vertical-rl;
   transform: rotate(180deg);
-  font-size: var(--t-folio);
+  font-size: clamp(3rem, 2.2rem + 3.6vw, 5.5rem);
   line-height: 1;
   color: var(--texte-folio);
 }
@@ -215,7 +215,7 @@
 }
 
 .chapitre-plaque h3 {
-  font-size: var(--t-h2);
+  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem);
   line-height: var(--lh-h2);
   letter-spacing: var(--ls-h2);
 }
@@ -239,7 +239,7 @@
 .chapitre[data-composition="nuit"] .chapitre-numero {
   grid-row: 1;
   justify-self: end;
-  font-size: clamp(7rem, 3rem + 18vw, 19rem);
+  font-size: clamp(4.5rem, 2rem + 11vw, 10rem);
   line-height: 0.8;
   color: var(--color-brume);
 }
@@ -282,7 +282,7 @@
 }
 
 .chapitre[data-composition="nuit"] h3 {
-  font-size: clamp(3rem, 1rem + 6.4vw, 7.5rem);
+  font-size: clamp(2.25rem, 1rem + 3.8vw, 4.75rem);
   font-weight: var(--fw-display);
   line-height: var(--lh-display);
   letter-spacing: var(--ls-display);
@@ -358,7 +358,7 @@
     padding-inline-start: var(--s-4);
   }
   .chapitre-plaque .chapitre-numero {
-    font-size: clamp(3.5rem, 2rem + 8vw, 5rem);
+    font-size: clamp(2.25rem, 1.5rem + 4vw, 3.25rem);
   }
   .chapitre-plaque::before {
     translate: var(--s-3) var(--s-3);
@@ -367,7 +367,7 @@
     row-gap: var(--s-5);
   }
   .chapitre[data-composition="nuit"] .chapitre-numero {
-    font-size: clamp(7rem, 4rem + 20vw, 11rem);
+    font-size: clamp(4.5rem, 3rem + 14vw, 7.5rem);
   }
   .chapitre[data-composition="nuit"] .chapitre-chapo {
     max-inline-size: 34ch;
@@ -385,12 +385,10 @@
   box-sizing: border-box;
   display: grid;
   align-content: center;
-  gap: var(--s-6) var(--gouttiere);
-  min-block-size: 100vh;
-  min-block-size: 100svh;
+  gap: var(--s-5) var(--gouttiere);
   max-inline-size: var(--largeur-max);
   margin-inline: auto;
-  padding: 7rem var(--marge) var(--s-8);
+  padding: var(--s-8) var(--marge);
   scroll-snap-align: start;
 }
 
