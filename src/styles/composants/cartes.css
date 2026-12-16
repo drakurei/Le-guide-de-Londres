@@ -347,6 +347,10 @@
   .chapitre {
     padding-block-start: 6rem;
   }
+  /* Crédit sur 3 à 4 lignes à 16 px : on réserve assez de place sous la plaque. */
+  .chapitre[data-composition="photo"] {
+    padding-block-end: 11rem;
+  }
   .chapitre-plaque {
     --decalage-plaque: 0px;
     inline-size: 100%;
@@ -596,46 +600,167 @@
   min-block-size: 3rem;
 }
 
-/* ---------- À paraître : dernière page, typographique, jamais de pastille ni de lien ---------- */
+/* ---------- À paraître : dernière page, plein écran nuit, ligne de métro des prochains numéros ---------- */
 .a-paraitre {
+  --demi-largeur: calc(var(--largeur-max) / 2);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   box-sizing: border-box;
   display: grid;
   align-content: center;
-  gap: var(--s-5);
-  min-block-size: 70vh;
-  min-block-size: 70svh;
-  max-inline-size: var(--largeur-max);
-  margin-inline: auto;
-  padding: var(--s-9) var(--marge);
+  gap: var(--s-7);
+  min-block-size: max(32rem, 100vh);
+  min-block-size: max(32rem, 100svh);
+  margin: 0;
+  padding: var(--s-10) max(var(--marge), calc(50% - var(--demi-largeur)));
+  background: var(--color-nuit-2);
+  color: var(--color-papier);
+  scroll-snap-align: start;
+  --focus: var(--color-papier);
+  --focus-halo: var(--color-nuit);
+}
+
+/* Cocarde décorative qui déborde en haut à droite : anneau rouge et barre nuit filetée d'or. */
+.a-paraitre::before,
+.a-paraitre::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+.a-paraitre::before {
+  --d: clamp(14rem, 34vw, 30rem);
+  inline-size: var(--d);
+  block-size: var(--d);
+  inset-block-start: calc(var(--d) / -3);
+  inset-inline-end: calc(var(--d) / -4);
+  border: calc(var(--d) / 6) solid var(--color-rouge);
+  border-radius: 50%;
+  opacity: 0.9;
+}
+.a-paraitre::after {
+  --d: clamp(14rem, 34vw, 30rem);
+  inline-size: calc(var(--d) * 1.35);
+  block-size: calc(var(--d) / 4.2);
+  inset-block-start: calc(var(--d) / 2.6 - var(--d) / 8.4);
+  inset-inline-end: calc(var(--d) / -4 - var(--d) * 0.175);
+  background: var(--color-nuit);
+  border-block: var(--filet-fort) solid var(--color-or);
 }
 
 .a-paraitre > h2 {
-  font-size: var(--t-h3);
+  max-inline-size: 9ch;
+  font-size: clamp(3.5rem, 1rem + 11vw, 10rem);
+  font-weight: var(--fw-display);
   font-style: italic;
+  line-height: 0.92;
+  letter-spacing: var(--ls-display);
+  font-variation-settings: "opsz" var(--opsz-display);
 }
 
 .a-paraitre .chapo {
-  max-inline-size: 36ch;
+  max-inline-size: 34ch;
   margin: 0;
   font-size: var(--t-chapo);
   line-height: var(--lh-chapo);
+  color: var(--color-brume);
 }
 
+/* La ligne : mobile à la verticale, bureau à l'horizontale. Les noms restent du texte simple, sans lien. */
 .a-paraitre-liste {
+  position: relative;
   display: grid;
-  gap: 0;
+  gap: var(--s-6);
   margin: 0;
-  padding: 0;
+  padding: 0 0 0 var(--s-7);
   list-style: none;
-  border-block-start: var(--filet-fin) solid var(--color-encre);
-  font-size: var(--t-h2);
-  line-height: var(--lh-h2);
-  letter-spacing: var(--ls-h2);
-  font-style: italic;
-  color: var(--color-encre-douce);
+  counter-reset: station 2;
+}
+.a-paraitre-liste::before {
+  content: "";
+  position: absolute;
+  inset-block: 0.55rem 0.55rem;
+  inset-inline-start: 0.55rem;
+  inline-size: 0;
+  border-inline-start: 3px solid var(--color-or);
 }
 
 .a-paraitre-liste li {
-  padding-block: var(--s-3);
-  border-block-end: var(--filet-fin) solid var(--color-filet);
+  position: relative;
+  counter-increment: station;
+  display: grid;
+  gap: var(--s-1);
+  font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.5rem);
+  font-style: italic;
+  line-height: 1.1;
+  letter-spacing: var(--ls-h2);
+}
+.a-paraitre-liste li::before {
+  content: counter(station, decimal-leading-zero);
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-or);
+}
+.a-paraitre-liste li::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 0.2rem;
+  inset-inline-start: calc(-1 * var(--s-7));
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+  box-sizing: border-box;
+  border: 3px solid var(--color-papier);
+  border-radius: 50%;
+  background: var(--color-nuit-2);
+}
+.a-paraitre-liste li:last-child::after {
+  border-width: 5px;
+  border-color: var(--color-or);
+}
+
+@keyframes ligne-trace-v {
+  from { clip-path: inset(0 -0.5rem 100% -0.5rem); }
+  to { clip-path: inset(-0.5rem); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .a-paraitre-liste::before {
+      animation: ligne-trace-v linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 50%;
+    }
+    @media (min-width: 60rem) {
+      .a-paraitre-liste::before {
+        animation-name: ligne-trace;
+      }
+    }
+  }
+}
+
+@media (min-width: 60rem) {
+  .a-paraitre {
+    gap: var(--s-9);
+  }
+  .a-paraitre-liste {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--gouttiere);
+    padding: var(--s-7) 0 0;
+  }
+  .a-paraitre-liste::before {
+    inset-block: 0.55rem auto;
+    inset-inline: 0;
+    inline-size: auto;
+    block-size: 0;
+    border-inline-start: 0;
+    border-block-start: 3px solid var(--color-or);
+  }
+  .a-paraitre-liste li::after {
+    inset-block-start: calc(-1 * var(--s-7));
+    inset-inline-start: 0;
+  }
 }

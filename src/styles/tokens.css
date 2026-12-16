@@ -315,6 +315,11 @@
   padding-block-start: 0.06em;
   margin-inline-end: 0.04em;
 }
+@media (max-width: 59.9375rem) {
+  .lettrine::first-letter {
+    font-size: 3em;
+  }
+}
 @supports (initial-letter: 3) {
   .lettrine::first-letter {
     float: none;
