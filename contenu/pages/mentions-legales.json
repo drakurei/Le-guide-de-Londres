@@ -1,0 +1,37 @@
+{
+  "gabarit": "mentions-legales",
+  "statut": "brouillon",
+  "titre": "Mentions légales",
+  "chapo": "Qui édite ce site, où il est hébergé, comment écrire à l’éditeur et ce qu’il advient de tes données.",
+  "sections": [
+    {
+      "id": "editeur",
+      "titre": "Éditeur",
+      "blocs": [
+        { "type": "encadre", "variante": "a-confirmer", "etiquette": "À renseigner", "blocs": [{ "type": "paragraphe", "texte": "Nom ou raison sociale de l’éditeur : à fournir par l’éditeur du site avant la mise en ligne." }] }
+      ]
+    },
+    {
+      "id": "hebergement",
+      "titre": "Hébergement",
+      "blocs": [
+        { "type": "encadre", "variante": "a-confirmer", "etiquette": "À renseigner", "blocs": [{ "type": "paragraphe", "texte": "Nom et coordonnées de l’hébergeur : à renseigner une fois l’hébergeur choisi." }] }
+      ]
+    },
+    {
+      "id": "contact",
+      "titre": "Contact",
+      "blocs": [
+        { "type": "encadre", "variante": "a-confirmer", "etiquette": "À renseigner", "blocs": [{ "type": "paragraphe", "texte": "Moyen de contact de l’éditeur : à fournir avant la mise en ligne." }] }
+      ]
+    },
+    {
+      "id": "confidentialite",
+      "titre": "Confidentialité",
+      "blocs": [
+        { "type": "paragraphe", "texte": "La checklist mémorise les cases que tu coches dans le stockage local (localStorage) de ton navigateur, sur ton appareil. Aucun cookie n’est déposé et cette liste n’est envoyée nulle part." },
+        { "type": "encadre", "variante": "a-confirmer", "etiquette": "À renseigner", "blocs": [{ "type": "paragraphe", "texte": "La politique de confidentialité sera rédigée une fois connues les données réellement traitées par le site." }] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "gabarit": "rubrique",
+  "statut": "brouillon",
+  "titre": "Quand partir à Londres",
+  "chapo": "Une saison après l’autre, ce que tu peux attendre de la ville.",
+  "sections": [
+    { "id": "printemps", "titre": "Printemps", "blocs": [] },
+    { "id": "ete", "titre": "Été", "blocs": [] },
+    { "id": "automne", "titre": "Automne", "blocs": [] },
+    { "id": "hiver", "titre": "Hiver", "blocs": [] }
+  ]
+}

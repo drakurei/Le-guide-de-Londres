@@ -1,0 +1,395 @@
+/*
+ * Animations (DA v2 §4.2, DIRECTION-V3 lot A : A4, A5, A10, A11, A13). Propriétaire : design-ui.
+ *
+ * Règles tenues ici :
+ * - le contenu est visible par défaut : jamais d'opacity:0 de départ ; sans CSS ni JavaScript,
+ *   rien n'est caché ni décalé (les états de départ n'existent que sous html.js) ;
+ * - propriétés animées : translate, scale, transform, clip-path, couleurs, épaisseur de
+ *   soulignement (jamais all, largeur, hauteur ni marges) ;
+ * - une seule courbe (--ease-out), durées issues des jetons ;
+ * - tout est neutralisé par prefers-reduced-motion (bloc final).
+ *
+ * CROCHETS (contrat de balisage complet : docs/DESIGN-JETONS.md) :
+ *   [data-mots] .mot     titre de couverture composé mot par mot ; le script ajoute .est-compose
+ *   .entree              conteneur de couverture : ses enfants directs (hors titre) montent
+ *   .couverture-image    image de couverture (son parent porte overflow: hidden)
+ *   .apparition          bloc qui glisse de 16 px en entrant dans la fenêtre
+ *   .apparition-image    grand visuel (2 par page au plus, jamais l'image LCP)
+ *   .est-visible         posé par le script (repli sans animation-timeline), sous html.js
+ *   .entete              en-tête : nom de transition de vue, état data-etat="haut|defile" (script)
+ *   .ligne-lecture       filet de progression de lecture, dernier enfant de .entete
+ *   .balayage            sur un .bouton plein : le fond de survol balaie de gauche à droite
+ *   .souligne-anime, .carte-fleche, .bouton-fleche : optionnels
+ */
+
+/* ---------- Images clés ---------- */
+@keyframes entree {
+  from { translate: 0 var(--amplitude-entree); }
+  to { translate: 0 0; }
+}
+
+@keyframes couverture-zoom {
+  from { scale: 1.06; }
+  to { scale: 1; }
+}
+
+@keyframes couverture-parallaxe {
+  from { translate: 0 0; }
+  to { translate: 0 6%; }
+}
+
+@keyframes apparition {
+  from { translate: 0 var(--amplitude-apparition); }
+  to { translate: 0 0; }
+}
+
+@keyframes apparition-image {
+  from { clip-path: inset(0 0 8% 0); scale: 1.03; }
+  to { clip-path: inset(0); scale: 1; }
+}
+
+@keyframes lecture {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes retour-entree {
+  from { translate: 0 0.5rem; }
+  to { translate: 0 0; }
+}
+
+/* ---------- A4 : titre de couverture composé mot par mot ----------
+   Le contenu est lisible sans CSS ni script. L'état de départ (mot abaissé et masqué par clip-path,
+   pas d'opacité) n'existe que sous html.js, tant que .est-compose n'est pas posé. Le masque est
+   un clip-path du mot lui-même ; les marges négatives gardent les jambages et l'italique. */
+.mot {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-mots] .mot {
+    translate: 0 0;
+    clip-path: inset(-0.2em);
+  }
+  html.js [data-mots]:not(.est-compose) .mot {
+    translate: 0 0.6em;
+    clip-path: inset(-0.2em -0.2em 130% -0.2em);
+  }
+  /* Les transitions n'existent que lorsque .est-compose est posé : pas de clignotement au passage de html.js */
+  html.js [data-mots].est-compose .mot {
+    transition:
+      translate var(--d-scene) var(--ease-out),
+      clip-path var(--d-scene) var(--ease-out);
+    transition-delay: calc(var(--decalage) * (var(--rang, 0) + 1));
+  }
+  [data-mots] .mot:nth-child(1) { --rang: 0; }
+  [data-mots] .mot:nth-child(2) { --rang: 1; }
+  [data-mots] .mot:nth-child(3) { --rang: 2; }
+  [data-mots] .mot:nth-child(4) { --rang: 3; }
+  [data-mots] .mot:nth-child(5) { --rang: 4; }
+  [data-mots] .mot:nth-child(6) { --rang: 5; }
+  [data-mots] .mot:nth-child(7) { --rang: 6; }
+  [data-mots] .mot:nth-child(n + 8) { --rang: 7; }
+}
+
+/* ---------- M1 et M2 : entrée unique au chargement (le titre s'anime lui-même) ---------- */
+.entree > :not([data-mots]) {
+  animation: entree var(--d-scene) var(--ease-out) backwards;
+  animation-delay: calc(var(--decalage) * (var(--rang, 0) + 4));
+}
+.entree > :nth-child(1) { --rang: 0; }
+.entree > :nth-child(2) { --rang: 1; }
+.entree > :nth-child(3) { --rang: 2; }
+.entree > :nth-child(4) { --rang: 3; }
+.entree > :nth-child(5) { --rang: 4; }
+.entree > :nth-child(n + 6) { --rang: 5; }
+
+.couverture-image {
+  animation: couverture-zoom var(--d-couverture) var(--ease-out) backwards;
+}
+
+/* ---------- M7 : parallaxe très légère de la couverture (bureau, si pris en charge) ---------- */
+@supports (animation-timeline: scroll()) {
+  @media (min-width: 45rem) {
+    .couverture-image {
+      animation-name: couverture-zoom, couverture-parallaxe;
+      animation-duration: var(--d-couverture), auto;
+      animation-timing-function: var(--ease-out), linear;
+      animation-fill-mode: backwards, both;
+      animation-timeline: auto, scroll(root);
+      animation-range: normal, 0 100svh;
+    }
+  }
+}
+
+/* ---------- A13 : apparition au défilement (M5 et M6) ----------
+   Repli (navigateur sans animation-timeline) : transition déclenchée par .est-visible, posé par
+   le script, seulement sous html.js. Sans script : aucun décalage. */
+@supports not (animation-timeline: view()) {
+  html.js .apparition {
+    translate: 0 var(--amplitude-apparition);
+    transition: translate var(--d-slow) var(--ease-out);
+  }
+  html.js .apparition.est-visible {
+    translate: 0 0;
+  }
+
+  @media (min-width: 45rem) {
+    html.js .apparition-image {
+      scale: 1.03;
+      transition: scale var(--d-scene) var(--ease-out);
+    }
+    html.js .apparition-image.est-visible {
+      scale: 1;
+    }
+  }
+}
+
+/* Amélioration : lié au défilement, en CSS seul. Départ décalé de 16 px mais visible. */
+@supports (animation-timeline: view()) {
+  .apparition {
+    animation: apparition linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+
+  @media (min-width: 45rem) {
+    .apparition-image {
+      animation: apparition-image linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+
+/* ---------- M4 : soulignement qui se trace (navigation, titres de cartes) ---------- */
+.souligne-anime {
+  --souligne: var(--color-or);
+  position: relative;
+}
+.souligne-anime::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -0.15em 0;
+  height: var(--filet-fin);
+  background: var(--souligne);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--d-base) var(--ease-out);
+  pointer-events: none;
+}
+.souligne-anime[aria-current="page"]::after,
+.souligne-anime:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* ---------- A10 : un geste par famille ----------
+   Liens de texte : le soulignement s'épaissit et s'éloigne ; boutons : balayage de couleur ;
+   lignes d'index : le numéro avance, une barre se dessine ; cartes photographiques : aucun zoom,
+   seule la flèche avance (DIRECTION-V3 §5.5). */
+:where(main p, main li, main dd, figcaption) > a:not([class]),
+.lien-lecture {
+  transition:
+    text-decoration-thickness var(--d-fast) var(--ease-out),
+    text-underline-offset var(--d-fast) var(--ease-out),
+    color var(--d-fast) var(--ease-out);
+}
+
+.carte-fleche {
+  display: inline-block;
+  transition: translate var(--d-fast) var(--ease-out);
+}
+.carte:focus-within .souligne-anime::after { transform: scaleX(1); }
+.carte:focus-within .carte-fleche { translate: var(--s-2) 0; }
+
+.bouton,
+.bouton-action {
+  transition: background-color var(--d-fast) var(--ease-out), scale var(--d-instant) var(--ease-out);
+}
+.bouton-fleche {
+  display: inline-block;
+  transition: translate var(--d-fast) var(--ease-out);
+}
+.bouton:active,
+.bouton-action:active { scale: 0.98; }
+
+/* Balayage : le fond de survol entre par la gauche (propriété de fond seule, pas de mise en page) */
+.bouton.balayage[data-variante="plein"] {
+  background:
+    linear-gradient(var(--action-survol), var(--action-survol)) left / 0% 100% no-repeat,
+    var(--action);
+  transition: background-size var(--d-base) var(--ease-out), scale var(--d-instant) var(--ease-out);
+}
+.bouton.balayage[data-variante="plein"]:is(:focus-visible, :active) {
+  background-size: 100% 100%, auto;
+}
+
+/* Index : barre verticale qui se dessine à gauche ; numéro qui avance (pas le lien : son ::after étiré
+   perdrait sa zone cliquable si le lien devenait un bloc de positionnement). */
+.index-entree::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: 2px;
+  background: var(--texte);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform var(--d-base) var(--ease-out);
+  pointer-events: none;
+}
+.index-num {
+  transition: translate var(--d-base) var(--ease-out);
+}
+.index-entree:has(.index-lien:focus-visible)::before { transform: scaleY(1); }
+.index-entree:has(.index-lien:focus-visible) .index-num { translate: var(--s-2) 0; }
+
+/* Retour en haut : entrée douce quand le script retire l'attribut hidden ; flèche qui monte */
+.retour-haut:not([hidden]) {
+  animation: retour-entree var(--d-base) var(--ease-out) backwards;
+}
+.retour-haut .icone {
+  transition: translate var(--d-fast) var(--ease-out);
+}
+
+/* ---------- Survols : seulement avec un pointeur fin ---------- */
+@media (hover: hover) {
+  .souligne-anime:hover::after { transform: scaleX(1); }
+  .carte:hover .souligne-anime::after { transform: scaleX(1); }
+  .carte:hover .carte-fleche { translate: var(--s-2) 0; }
+  .bouton:hover .bouton-fleche,
+  .bouton-action:hover .bouton-fleche { translate: var(--s-1) 0; }
+
+  :where(main p, main li, main dd, figcaption) > a:not([class]):hover,
+  .lien-lecture:hover {
+    text-decoration-thickness: 2.5px;
+    text-underline-offset: 0.28em;
+  }
+
+  .bouton.balayage[data-variante="plein"]:hover {
+    background-size: 100% 100%, auto;
+  }
+
+  .index-entree:hover::before { transform: scaleY(1); }
+  .index-entree:hover .index-num { translate: var(--s-2) 0; }
+
+  .retour-haut:hover .icone { translate: 0 -2px; }
+}
+
+/* ---------- A10 : focus à deux traits ----------
+   Contour existant (base.css) + halo net de couleur opposée, derrière le contour : lisible sur
+   papier, nuit et photo. La couleur opposée est calculée depuis --focus (couleur relative) ;
+   repli sur --focus-halo. Exception documentée au « pas d'ombre » : anneau net, sans flou.
+   Pas appliqué aux liens étirés (le contour est porté par la carte ou la ligne). */
+:focus-visible:not(.carte-lien, .index-lien, .saut, input) {
+  box-shadow: 0 0 0 calc(var(--focus-decalage) + var(--focus-largeur) + var(--focus-halo-largeur)) var(--focus-halo);
+}
+@supports (color: oklch(from red calc(1 - l) 0 0)) {
+  :focus-visible:not(.carte-lien, .index-lien, .saut, input) {
+    box-shadow: 0 0 0 calc(var(--focus-decalage) + var(--focus-largeur) + var(--focus-halo-largeur)) oklch(from var(--focus) calc(1 - l) 0 0);
+  }
+}
+
+/* ---------- A5 : en-tête collant ---------- */
+.entete {
+  transition:
+    background-color var(--d-base) var(--ease-in-out),
+    border-color var(--d-base) var(--ease-in-out);
+}
+/* Après ~120 px de défilement (état posé par le script, sans écouteur de défilement) : fond nuit, couleur seule.
+   Sans script, l'attribut est absent : l'état « haut » reste le défaut. */
+.entete[data-etat="defile"] {
+  background-color: var(--color-nuit);
+  border-bottom-color: var(--filet-sombre);
+}
+
+/* ---------- M13 : ligne de lecture (si pris en charge, bureau et mobile) ---------- */
+.ligne-lecture {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  .ligne-lecture {
+    display: block;
+    position: absolute;
+    inset: auto 0 0 0;
+    block-size: var(--filet-fort);
+    background: var(--accent);
+    pointer-events: none;
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: lecture linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+/* ---------- A5 et M14 : transitions entre pages (amélioration progressive, mouvement normal seulement) ----------
+   L'en-tête porte son propre nom : il reste en place pendant que le reste de la page se fond.
+   Le nom est retiré quand le menu mobile est ouvert (un élément nommé borne ses descendants). */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  .entete:not(:has([data-ouvert="true"])) {
+    view-transition-name: entete;
+  }
+
+  ::view-transition-old(root) {
+    animation-duration: var(--d-fast);
+    animation-timing-function: var(--ease-out);
+  }
+  ::view-transition-new(root) {
+    animation-duration: var(--d-base);
+    animation-timing-function: var(--ease-out);
+  }
+
+  ::view-transition-group(entete) {
+    animation-duration: 0s;
+  }
+  ::view-transition-old(entete) {
+    display: none;
+  }
+  ::view-transition-new(entete) {
+    animation: none;
+  }
+}
+
+/* ---------- Mouvement réduit : tout est neutralisé ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .entree > *,
+  .couverture-image,
+  .apparition,
+  .apparition-image,
+  .retour-haut,
+  .mot {
+    animation: none !important;
+    translate: none !important;
+    scale: none !important;
+    clip-path: none !important;
+  }
+
+  .carte:hover .carte-fleche,
+  .carte:focus-within .carte-fleche,
+  .bouton:hover .bouton-fleche,
+  .bouton-action:hover .bouton-fleche,
+  .index-entree:hover .index-num,
+  .index-entree:has(.index-lien:focus-visible) .index-num,
+  .retour-haut:hover .icone {
+    translate: none !important;
+  }
+
+  .bouton:active,
+  .bouton-action:active { scale: none !important; }
+
+  /* Le soulignement apparaît sans se tracer (durée nulle ci-dessus) ; la ligne de lecture disparaît */
+  .ligne-lecture { display: none !important; }
+}

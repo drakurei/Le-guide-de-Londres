@@ -1,0 +1,23 @@
+# Dépendances et sorties de build
+node_modules/
+dist/
+dist-ssr/
+
+# Fichiers générés
+public/img/
+src/generated/
+
+# Journaux et caches
+*.log
+npm-debug.log*
+.vite/
+coverage/
+
+# Système
+Thumbs.db
+desktop.ini
+.DS_Store
+public/medias/generes/
+
+# Sauvegardes de travail (non publiées)
+anciennes-versions/

@@ -1,0 +1,208 @@
+/*
+ * Checklist : cases natives (appearance: none, la sémantique reste), groupes titrés, progression.
+ * États : survol = bordure or-encre ; focus = contour 2 px ; coché = fond nuit + coche or + libellé barré
+ * (l'information ne passe jamais par la couleur seule). La fiche est un « document papier » (papier-2, double filet),
+ * y compris sur fond nuit. Propriétaire : front-html-css.
+ */
+.checklist {
+  --focus: var(--color-nuit);
+  --souligne: var(--color-rouge);
+  padding: var(--s-5);
+  background: var(--color-papier-2);
+  color: var(--color-encre);
+  border-top: 3px double var(--color-or-encre);
+  font-size: 1.0625rem;
+}
+
+.checklist-progression {
+  margin: 0 0 var(--s-5);
+  padding-block-end: var(--s-3);
+  border-bottom: 1.5px solid var(--color-encre);
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  font-weight: 600;
+  font-variant-numeric: var(--chiffres-tableau);
+}
+
+.checklist-actions {
+  margin-block-start: var(--s-4);
+}
+
+.checklist-reinit {
+  min-block-size: 2.75rem;
+  padding: 0 var(--s-4);
+  background: transparent;
+  color: var(--color-encre);
+  border: 1px solid var(--color-encre);
+  border-radius: 0;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.checklist-reinit:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (hover: hover) {
+  .checklist-reinit:hover {
+    background: var(--color-nuit);
+    color: var(--color-papier);
+  }
+}
+
+.checklist-reinit:active {
+  background: var(--color-nuit-3);
+  color: var(--color-papier);
+}
+
+.checklist-sans-memoire {
+  margin: var(--s-3) 0 0;
+  font-family: var(--font-sans);
+  font-size: var(--t-credit);
+  color: var(--color-encre-douce);
+}
+
+.checklist-groupe {
+  min-inline-size: 0;
+  margin: 0 0 var(--s-6);
+  padding: 0;
+  border: 0;
+}
+
+.checklist-groupe legend {
+  float: left;
+  inline-size: 100%;
+  padding: 0;
+  margin-block-end: var(--s-2);
+  font-family: var(--font-sans);
+  font-size: var(--t-surtitre);
+  font-weight: var(--fw-fort);
+  letter-spacing: var(--ls-surtitre);
+  text-transform: uppercase;
+  color: var(--color-or-encre);
+}
+
+.checklist-groupe ul {
+  clear: both;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checklist-groupe li {
+  display: grid;
+  grid-template-columns: 1.375rem minmax(0, 1fr);
+  column-gap: var(--s-3);
+  align-items: start;
+  margin: 0;
+  border-bottom: 1px solid var(--color-filet);
+}
+
+.checklist-groupe li > .mention-a-verifier {
+  grid-column: 2;
+  margin: 0 0 var(--s-2);
+}
+
+.checklist input[type="checkbox"] {
+  appearance: none;
+  display: grid;
+  place-content: center;
+  inline-size: 1.375rem;
+  block-size: 1.375rem;
+  margin: 0.8125rem 0 0;
+  background: transparent;
+  border: 1.5px solid var(--color-encre);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.checklist input[type="checkbox"]::after {
+  content: "";
+  inline-size: 0.8125rem;
+  block-size: 0.8125rem;
+  background: var(--color-or);
+  clip-path: polygon(0 55%, 14% 40%, 38% 64%, 86% 10%, 100% 24%, 38% 94%);
+  transform: scale(0);
+  transition: transform var(--d-base) var(--ease-out);
+}
+
+.checklist input[type="checkbox"]:checked {
+  background: var(--color-nuit);
+  border-color: var(--color-nuit);
+}
+
+.checklist input[type="checkbox"]:checked::after {
+  transform: scale(1);
+}
+
+@media (hover: hover) {
+  .checklist input[type="checkbox"]:hover {
+    border-color: var(--color-or-encre);
+  }
+}
+
+.checklist input[type="checkbox"]:active {
+  background: var(--color-nuit-3);
+}
+
+.checklist input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--color-nuit);
+  outline-offset: 3px;
+}
+
+/* Libellé : toute la ligne est cliquable (zone d'au moins 44 px). */
+.checklist label {
+  display: block;
+  min-block-size: 2.75rem;
+  padding-block: 0.6875rem;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.checklist input[type="checkbox"]:checked + label {
+  color: var(--color-encre-douce);
+  text-decoration: line-through;
+  text-decoration-color: var(--color-encre-douce);
+  text-decoration-thickness: 1px;
+}
+
+/* ---------- Section « checklist » de l'accueil : fond nuit, fiche papier ---------- */
+.bloc-checklist {
+  --focus: var(--color-papier);
+  --focus-halo: var(--color-nuit);
+  --souligne: var(--color-or);
+  margin-block-start: var(--s-10);
+  padding-block: var(--s-9);
+  background: var(--color-nuit);
+  color: var(--color-papier);
+}
+
+.bloc-checklist-interne {
+  display: grid;
+  gap: var(--s-7) var(--gouttiere);
+  max-inline-size: var(--largeur-max);
+  margin-inline: auto;
+  padding-inline: var(--marge);
+}
+
+.bloc-checklist-intro p {
+  margin-block-start: var(--s-5);
+  max-inline-size: 28em;
+  font-size: var(--t-chapo);
+  line-height: 1.4;
+  color: var(--color-brume);
+}
+
+@media (min-width: 60rem) {
+  .bloc-checklist-interne {
+    grid-template-columns: 5fr 7fr;
+    align-items: start;
+  }
+  .bloc-checklist-intro {
+    position: sticky;
+    top: 6rem;
+  }
+}

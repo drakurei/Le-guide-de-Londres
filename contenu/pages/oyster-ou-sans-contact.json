@@ -1,0 +1,36 @@
+{
+  "gabarit": "rubrique",
+  "statut": "brouillon",
+  "titre": "Oyster ou paiement sans contact : que choisir ?",
+  "chapo": "Deux façons de payer tes trajets, et des plafonds qui s’appliquent aux deux. Montants indicatifs, à confirmer sur le site officiel.",
+  "sections": [
+    { "id": "differences", "titre": "Les différences", "blocs": [] },
+    {
+      "id": "plafonds",
+      "titre": "Plafonds journaliers et hebdomadaires",
+      "blocs": [
+        {
+          "type": "paragraphe",
+          "texte": "La journée tarifaire va de 4 h 30 à 4 h 29 le lendemain.",
+          "verification": { "statut": "a-verifier", "source": "https://tfl.gov.uk/fares", "note": "Relevé du 2026-12-16 via sites tiers ; à confirmer sur tfl.gov.uk." }
+        },
+        {
+          "type": "tableau",
+          "legende": "Tarifs indicatifs, adulte, zones 1 et 2, relevé du 16 décembre 2026",
+          "entetes": ["Trajet ou plafond", "Paiement", "Tarif"],
+          "lignes": [
+            ["Plafond journalier", "Oyster ou sans contact", "8,90 £"],
+            ["Plafond hebdomadaire, du lundi au dimanche", "Oyster ou sans contact", "44,70 £"],
+            ["Métro, trajet simple, heure de pointe", "Oyster ou sans contact", "3,60 £"],
+            ["Métro, trajet simple, hors pointe", "Oyster ou sans contact", "3,10 £"],
+            ["Bus, trajet simple (1,75 £ jusqu’au 31 octobre 2026 selon certaines sources)", "Oyster ou sans contact", "1,85 £"],
+            ["Plafond bus et tram seuls", "Oyster ou sans contact", "5,55 £"]
+          ],
+          "source": { "libelle": "tfl.gov.uk/fares", "url": "https://tfl.gov.uk/fares" },
+          "verification": { "statut": "a-verifier", "source": "https://tfl.gov.uk/fares", "note": "Chiffres de sites tiers cohérents entre eux, pas de tfl.gov.uk (ETAPE-1-VERIFICATION.md, 2026-12-16). Les sources divergent sur la date de hausse du tarif bus. Tarif indicatif, vérifie sur le site officiel. La colonne « Vérifié le » (« à confirmer » sur toutes les lignes) a été retirée : la date de relevé est dans la légende." }
+        }
+      ]
+    },
+    { "id": "cartes-etrangeres", "titre": "Avec une carte bancaire française", "blocs": [] }
+  ]
+}

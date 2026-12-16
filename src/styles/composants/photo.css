@@ -1,0 +1,86 @@
+/*
+ * Photos : mise en forme du composant <Photo> (src/composants/medias/, propriété d'images) :
+ * <figure class="photo photo-{couverture|entete|bloc}"><picture>…<img></picture><figcaption>.
+ * Légende en deux temps (DIRECTION-V3 A7) : phrase italique d'une ligne, puis ligne de crédit en petit corps (auteur,
+ * licence, mention, lien Crédits) qui tient sur une ligne quand la largeur le permet. Le détail des modifications est
+ * sur la page Crédits. Mention abrégée à valider juridiquement (point ouvert) : le texte vient de <Photo>.
+ * Les dimensions width/height de l'<img> réservent la place ; le CSS ne fait que recadrer (object-fit).
+ * Propriétaire : front-html-css.
+ */
+.photo {
+  margin: 0;
+}
+
+.photo picture {
+  display: block;
+  overflow: hidden;
+  background: var(--color-nuit-2);
+}
+
+.photo img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  object-fit: cover;
+}
+
+.photo figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--s-3);
+  margin-top: var(--s-2);
+  font-family: var(--font-sans);
+  font-size: var(--t-credit);
+  line-height: var(--lh-credit);
+  letter-spacing: var(--ls-credit);
+  color: var(--color-encre-douce);
+}
+
+.photo-legende {
+  flex: 1 0 100%;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--t-legende);
+  line-height: var(--lh-legende);
+  font-variation-settings: "opsz" var(--opsz-legende);
+  letter-spacing: 0;
+  color: var(--color-encre);
+}
+
+.photo figcaption a {
+  color: inherit;
+}
+
+/* Photo dans le texte : bloc de lecture, légende en marge à partir de 80 rem (sous-grille de .section-corps). */
+.section-corps > .photo {
+  margin-block: var(--s-6);
+}
+
+.section-corps > .photo img {
+  aspect-ratio: 3 / 2;
+}
+
+@media (min-width: 80rem) {
+  .section-corps > .photo {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: end;
+  }
+  .section-corps > .photo picture {
+    grid-column: 1;
+  }
+  .section-corps > .photo figcaption {
+    grid-column: 2;
+    margin-top: 0;
+    padding-block-start: var(--s-3);
+    border-top: var(--filet-fin) solid var(--color-filet);
+  }
+}
+
+/* Image sans photo (emplacement) : case sobre, jamais d'image inventée. */
+.photo-emplacement {
+  background: var(--color-nuit-2);
+  aspect-ratio: 3 / 2;
+}

@@ -1,0 +1,643 @@
+/*
+ * Accueil sous la couverture : pages plein écran (chapitres), sommaire final en table des matières, « À paraître ».
+ * Plus aucune carte : chaque chapitre est une PAGE (min-block-size 100svh) à la composition propre.
+ *  - chapitre « photo » : photo plein cadre, plaque papier décalée qui chevauche la photo, numéro vertical dans la plaque ;
+ *  - chapitre « nuit »  : fond nuit, filet de ligne de transport en SVG, numéro géant, titre display ;
+ *  - table des matières : fond papier, liste serrée (numéro, titre, pointillés, nature de la cible).
+ * Le titre est le lien : soulignement qui se trace (.lien-trace), jamais de « Lire le chapitre ». Aucune ombre, aucun
+ * rayon, aucune icône. Les gestes (survol, focus) se jouent sur la page ou la ligne entière (lien étiré).
+ * Le bloc « index » (Dans ce chapitre, pages de rubrique) et la suite de lecture restent en bas de fichier.
+ *
+ * Contrastes (calcul WCAG 2.x, valeurs de docs/DESIGN-JETONS.md, rejouées à la main sur chaque couple utilisé) :
+ *   encre #101828 sur papier #F6F1E7 : 15,8:1 (titre et numéro de la plaque, titres du sommaire)
+ *   encre-douce #4A5268 sur papier : 6,9:1 (chapô de la plaque, nature de la cible, pointillés, « À paraître »)
+ *   papier sur nuit #0A1428 : 16,3:1 (titre du chapitre 02, légende de l'interlude)
+ *   brume #B9C2D6 sur nuit : 10,3:1 (numéro géant, crédits sur nuit)
+ *   or #C9A24B sur nuit : 7,7:1 (soulignement, voie, filets)
+ *   rouge #B3202D sur papier : 5,9:1 (soulignement sur papier)
+ * Tous au-dessus de 4,5:1 (texte) et 3:1 (traits). Le seul texte posé sur une photo est inexistant : titre et crédits
+ * reposent sur un aplat (plaque papier ou bloc nuit). Propriétaire : front-html-css.
+ */
+
+/* ---------- Soulignement tracé : le titre EST le lien ---------- */
+/* Repos : filet fin à demi-teinte (le lien se reconnaît sans survol, y compris au doigt) ; survol et focus : filet fort tracé de gauche à droite. */
+.lien-trace {
+  padding-block-end: 0.12em;
+  background-image:
+    linear-gradient(var(--souligne), var(--souligne)),
+    linear-gradient(color-mix(in srgb, var(--souligne) 55%, transparent), color-mix(in srgb, var(--souligne) 55%, transparent));
+  background-repeat: no-repeat;
+  background-position: 0 100%, 0 100%;
+  background-size: 0% var(--filet-fort), 100% var(--filet-fin);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size var(--d-base) var(--ease-out);
+}
+
+.chapitre-lien:is(:focus-visible, :active) .lien-trace,
+.toc-lien:is(:focus-visible, :active) .lien-trace {
+  background-size: 100% var(--filet-fort), 100% var(--filet-fin);
+}
+
+@media (hover: hover) {
+  .chapitre-lien:hover .lien-trace,
+  .toc-lien:hover .lien-trace {
+    background-size: 100% var(--filet-fort), 100% var(--filet-fin);
+  }
+}
+
+.chapitre-lien,
+.toc-lien {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Lien étiré : toute la plaque, tout le bloc de texte ou toute la ligne est cliquable. */
+.chapitre-lien::after,
+.toc-lien::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* Le contour de focus est porté par le conteneur (voir plus bas) : pas de halo sur le lien étiré. */
+.chapitre .chapitre-lien:focus-visible,
+.toc .toc-lien:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+/* ---------- Chapitres : pages plein écran ---------- */
+.chapitres {
+  display: block;
+}
+
+.chapitre {
+  /* Marge latérale de la page, centrée au-delà de 1440 px (les pourcentages se résolvent sur la largeur de la page). */
+  --pad: max(var(--marge), calc((100% - var(--largeur-max)) / 2 + var(--marge)));
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: [bleed-start] var(--pad) [contenu-start] minmax(0, 1fr) [contenu-fin] var(--pad) [bleed-end];
+  box-sizing: border-box;
+  min-block-size: 100vh;
+  min-block-size: 100svh;
+  padding-block: 7rem var(--s-7);
+  overflow: clip;
+  scroll-snap-align: start;
+}
+
+.chapitre > * {
+  grid-column: contenu;
+}
+
+.chapitre h3 {
+  margin: 0;
+}
+
+.chapitre-numero {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: normal;
+  font-weight: var(--fw-folio);
+  letter-spacing: var(--ls-folio);
+  font-variant-numeric: var(--chiffres-tableau);
+}
+
+.chapitre-chapo {
+  margin: var(--s-4) 0 0;
+  font-size: var(--t-corps);
+  line-height: var(--lh-corps);
+}
+
+/* ===== Chapitre 01 : photo plein cadre, plaque papier décalée, numéro vertical ===== */
+.chapitre[data-composition="photo"] {
+  --focus: var(--color-nuit);
+  --focus-halo: var(--color-papier);
+  --souligne: var(--color-rouge);
+  background: var(--color-nuit);
+  color: var(--color-encre);
+  padding-block-end: 5rem;   /* réserve le bandeau de crédit sous la plaque */
+}
+
+.chapitre > .chapitre-image {
+  position: absolute;
+  inset: 0;
+  grid-column: auto;
+  z-index: var(--z-base);
+}
+
+.chapitre-image .photo {
+  position: relative;
+  block-size: 100%;
+}
+
+.chapitre-image picture,
+.chapitre-image img {
+  block-size: 100%;
+}
+
+.chapitre-image img {
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+
+/* Crédit : bandeau nuit plein au pied de la page (jamais de texte posé directement sur la photo). */
+.chapitre-image .photo figcaption {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  margin: 0;
+  padding: var(--s-3) var(--marge);
+  background: var(--color-nuit);
+  color: var(--color-brume);
+}
+
+.chapitre-image .photo-legende {
+  color: var(--color-papier);
+}
+
+.chapitre-plaque {
+  --decalage-plaque: clamp(0px, 7vw, 8rem);
+  position: relative;
+  isolation: isolate;
+  z-index: var(--z-contenu);
+  align-self: end;
+  justify-self: start;
+  inline-size: 44rem;
+  max-inline-size: calc(100% - var(--decalage-plaque));
+  margin-inline-start: var(--decalage-plaque);
+  margin-block-start: 42vh;
+  margin-block-start: 42svh;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--s-5);
+  padding: var(--s-6) var(--s-5) var(--s-6) var(--s-4);
+}
+
+/* Aplat papier de la plaque, puis cadre fin décalé qui déborde sur la photo (un filet, pas une ombre). */
+.chapitre-plaque::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-papier);
+}
+
+.chapitre-plaque::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border: var(--filet-fort) solid var(--color-papier);
+  translate: var(--s-4) var(--s-4);
+  pointer-events: none;
+}
+
+.chapitre-plaque:has(.chapitre-lien:focus-visible) {
+  outline: var(--focus-largeur) solid var(--focus);
+  outline-offset: calc(-1 * var(--s-2));
+}
+
+/* Numéro en grand, dans la marge verticale : il se lit de bas en haut, comme un dos de revue. */
+.chapitre-plaque .chapitre-numero {
+  align-self: start;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: var(--t-folio);
+  line-height: 1;
+  color: var(--texte-folio);
+}
+
+.chapitre-plaque .chapitre-texte {
+  padding-inline-start: var(--s-5);
+  border-inline-start: var(--filet-fin) solid var(--color-encre);
+}
+
+.chapitre-plaque h3 {
+  font-size: var(--t-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--ls-h2);
+}
+
+.chapitre-plaque .chapitre-chapo {
+  max-inline-size: 30em;
+  color: var(--color-encre-douce);
+}
+
+/* ===== Chapitre 02 : nuit, typographie plein écran, filet de ligne de transport ===== */
+.chapitre[data-composition="nuit"] {
+  --focus: var(--color-papier);
+  --focus-halo: var(--color-nuit);
+  --souligne: var(--color-or);
+  grid-template-rows: auto auto 1fr;
+  row-gap: var(--s-6);
+  background: var(--color-nuit);
+  color: var(--color-papier);
+}
+
+.chapitre[data-composition="nuit"] .chapitre-numero {
+  grid-row: 1;
+  justify-self: end;
+  font-size: clamp(7rem, 3rem + 18vw, 19rem);
+  line-height: 0.8;
+  color: var(--color-brume);
+}
+
+/* Filet pleine largeur, d'un bord à l'autre de la page. Dessin décoratif : trait or, arrêts creux. */
+.chapitre > .ligne-transport {
+  grid-column: bleed-start / bleed-end;
+  grid-row: 2;
+  display: block;
+  inline-size: 100%;
+  block-size: clamp(2.5rem, 1rem + 4vw, 4.5rem);
+  overflow: visible;
+}
+
+.ligne-transport-voie {
+  fill: none;
+  stroke: var(--color-or);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.ligne-transport-arrets circle {
+  fill: var(--color-nuit);
+  stroke: var(--color-papier);
+  stroke-width: 3;
+}
+
+.ligne-transport-terminus {
+  fill: none;
+  stroke: var(--color-papier);
+  stroke-width: 4;
+}
+
+.chapitre[data-composition="nuit"] .chapitre-texte {
+  position: relative;
+  grid-row: 3;
+  align-self: end;
+  display: grid;
+  gap: var(--s-5);
+}
+
+.chapitre[data-composition="nuit"] h3 {
+  font-size: clamp(3rem, 1rem + 6.4vw, 7.5rem);
+  font-weight: var(--fw-display);
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+  font-variation-settings: "opsz" var(--opsz-display);
+}
+
+.chapitre[data-composition="nuit"] .chapitre-chapo {
+  max-inline-size: 28ch;
+  margin: 0;
+  font-size: var(--t-chapo);
+  line-height: var(--lh-chapo);
+  letter-spacing: var(--ls-chapo);
+}
+
+.chapitre[data-composition="nuit"] .chapitre-texte:has(.chapitre-lien:focus-visible) {
+  outline: var(--focus-largeur) solid var(--focus);
+  outline-offset: var(--s-3);
+}
+
+/* Le filet se trace de gauche à droite en entrant dans la fenêtre (mouvement normal et lien au défilement seulement). */
+@keyframes ligne-trace {
+  from { clip-path: inset(-0.5rem 100% -0.5rem 0); }
+  to { clip-path: inset(-0.5rem); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .ligne-transport {
+      animation: ligne-trace linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 35%;
+    }
+  }
+}
+
+/* Bureau : crédit de la photo dans le coin, à côté de la plaque ; titre et chapô côte à côte (nuit). */
+@media (min-width: 60rem) {
+  .chapitre[data-composition="nuit"] .chapitre-texte {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    column-gap: var(--gouttiere);
+    align-items: end;
+  }
+  .chapitre-plaque {
+    margin-block-end: 0;
+  }
+}
+
+@media (min-width: 90rem) {
+  .chapitre[data-composition="photo"] {
+    padding-block-end: var(--s-7);
+  }
+  .chapitre-image .photo figcaption {
+    inset-inline: auto 0;
+    inline-size: 28rem;
+    max-inline-size: 100%;
+    padding-inline: var(--s-4);
+  }
+}
+
+/* Mobile et tablette : composition simplifiée, plaque pleine largeur, jamais de texte sous 16 px. */
+@media (max-width: 59.9375rem) {
+  .chapitre {
+    padding-block-start: 6rem;
+  }
+  .chapitre-plaque {
+    --decalage-plaque: 0px;
+    inline-size: 100%;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--s-4);
+    padding: var(--s-5) var(--s-4);
+  }
+  .chapitre-plaque .chapitre-texte {
+    padding-inline-start: var(--s-4);
+  }
+  .chapitre-plaque .chapitre-numero {
+    font-size: clamp(3.5rem, 2rem + 8vw, 5rem);
+  }
+  .chapitre-plaque::before {
+    translate: var(--s-3) var(--s-3);
+  }
+  .chapitre[data-composition="nuit"] {
+    row-gap: var(--s-5);
+  }
+  .chapitre[data-composition="nuit"] .chapitre-numero {
+    font-size: clamp(7rem, 4rem + 20vw, 11rem);
+  }
+  .chapitre[data-composition="nuit"] .chapitre-chapo {
+    max-inline-size: 34ch;
+  }
+  .chapitre-image .photo figcaption,
+  .chapitre-image .photo-legende,
+  .chapitre-image .photo-credit,
+  .chapitre-image .photo-mention {
+    font-size: 1rem;
+  }
+}
+
+/* ---------- Sommaire final : table des matières ---------- */
+.toc {
+  box-sizing: border-box;
+  display: grid;
+  align-content: center;
+  gap: var(--s-6) var(--gouttiere);
+  min-block-size: 100vh;
+  min-block-size: 100svh;
+  max-inline-size: var(--largeur-max);
+  margin-inline: auto;
+  padding: 7rem var(--marge) var(--s-8);
+  scroll-snap-align: start;
+}
+
+.toc-titre {
+  font-size: var(--t-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--ls-h2);
+}
+
+.toc-liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: var(--filet-fort) solid var(--color-encre);
+}
+
+.toc-ligne {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-3);
+  margin: 0;
+  padding-block: var(--s-4);
+  border-block-end: var(--filet-fin) solid var(--color-filet);
+  font-size: var(--t-h3);
+  line-height: var(--lh-h3);
+  letter-spacing: var(--ls-h3);
+}
+
+.toc-num {
+  flex: none;
+  min-inline-size: 2.25ch;
+  font-variant-numeric: var(--chiffres-tableau);
+  color: var(--texte-folio);
+  transition: translate var(--d-base) var(--ease-out);
+}
+
+.toc-lien {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+}
+
+/* Pointillés : un filet pointillé posé sur la ligne de base, qui prend toute la place restante. */
+.toc-pointilles {
+  flex: 1 1 var(--s-5);
+  min-inline-size: var(--s-5);
+  align-self: end;
+  margin-block-end: 0.3em;
+  border-block-end: 2px dotted var(--color-encre-douce);
+}
+
+.toc-nature {
+  flex: none;
+  color: var(--color-encre-douce);
+}
+
+.toc-ligne:has(.toc-lien:focus-visible) {
+  outline: var(--focus-largeur) solid var(--focus);
+  outline-offset: -2px;
+}
+
+.toc-ligne:has(.toc-lien:focus-visible) .toc-num {
+  translate: var(--s-2) 0;
+}
+
+@media (hover: hover) {
+  .toc-ligne:hover .toc-num {
+    translate: var(--s-2) 0;
+  }
+}
+
+.toc-ligne:active .toc-lien {
+  color: var(--color-rouge-fonce);
+}
+
+@media (min-width: 60rem) {
+  .toc {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    align-items: start;
+  }
+  .toc-titre {
+    padding-block-start: var(--s-4);
+  }
+}
+
+@media (max-width: 59.9375rem) {
+  .toc {
+    padding-block-start: 6rem;
+  }
+  .toc-nature {
+    font-size: 1rem;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: var(--fw-normal);
+  }
+}
+
+/* ---------- Dans ce chapitre (bas des pages-piliers) et index de rubrique ---------- */
+.index {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--filet-fin) solid var(--color-encre);
+}
+
+.index-entree {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) auto;
+  gap: var(--s-4);
+  align-items: start;
+  margin: 0;
+  padding-block: var(--s-5);
+  border-bottom: var(--filet-fin) solid var(--color-filet);
+}
+
+.index-num {
+  font-family: var(--font-serif);
+  font-style: normal;
+  font-weight: var(--fw-folio);
+  font-size: var(--t-h3);
+  line-height: var(--lh-h3);
+  color: var(--texte-folio);
+  font-variant-numeric: var(--chiffres-tableau);
+}
+
+.index-lien {
+  font-size: var(--t-h3);
+  line-height: var(--lh-h3);
+  letter-spacing: var(--ls-h3);
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--d-base) var(--ease-out);
+}
+
+.index-lien::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.index-lien:focus-visible {
+  outline: none;
+}
+
+/* Focus : contour tracé sur la ligne ; la barre de gauche se dessine (animations.css). Pas de fond plein. */
+.index-entree:has(.index-lien:focus-visible) {
+  outline: var(--focus-largeur) solid var(--focus);
+  outline-offset: -2px;
+}
+
+.index-texte p {
+  margin: var(--s-2) 0 0;
+  max-inline-size: 38em;
+  font-size: 1rem;
+  color: var(--color-encre-douce);
+}
+
+.index-fleche {
+  align-self: center;
+}
+
+.index-fleche .icone {
+  transition: transform var(--d-fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .index-entree:hover .index-lien {
+    text-decoration-color: var(--souligne);
+  }
+  .index-entree:hover .index-fleche .icone {
+    transform: translateX(var(--s-2));
+  }
+}
+
+.index-entree:active .index-lien {
+  color: var(--color-rouge-fonce);
+}
+
+.dans-ce-chapitre {
+  max-inline-size: var(--largeur-max);
+  margin: var(--s-10) auto 0;
+  padding-inline: var(--marge);
+}
+
+.dans-ce-chapitre h2 {
+  margin-block-end: var(--s-6);
+  font-size: var(--t-h3);
+}
+
+/* Suite de lecture */
+.suite {
+  max-inline-size: var(--largeur-max);
+  margin: var(--s-9) auto 0;
+  padding-inline: var(--marge);
+  font-size: var(--t-h3);
+}
+
+.suite .lien-fleche {
+  font-family: var(--font-serif);
+  font-weight: var(--fw-normal);
+  font-size: var(--t-h3);
+  min-block-size: 3rem;
+}
+
+/* ---------- À paraître : dernière page, typographique, jamais de pastille ni de lien ---------- */
+.a-paraitre {
+  box-sizing: border-box;
+  display: grid;
+  align-content: center;
+  gap: var(--s-5);
+  min-block-size: 70vh;
+  min-block-size: 70svh;
+  max-inline-size: var(--largeur-max);
+  margin-inline: auto;
+  padding: var(--s-9) var(--marge);
+}
+
+.a-paraitre > h2 {
+  font-size: var(--t-h3);
+  font-style: italic;
+}
+
+.a-paraitre .chapo {
+  max-inline-size: 36ch;
+  margin: 0;
+  font-size: var(--t-chapo);
+  line-height: var(--lh-chapo);
+}
+
+.a-paraitre-liste {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: var(--filet-fin) solid var(--color-encre);
+  font-size: var(--t-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--ls-h2);
+  font-style: italic;
+  color: var(--color-encre-douce);
+}
+
+.a-paraitre-liste li {
+  padding-block: var(--s-3);
+  border-block-end: var(--filet-fin) solid var(--color-filet);
+}

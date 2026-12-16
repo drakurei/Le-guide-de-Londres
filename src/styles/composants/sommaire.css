@@ -1,0 +1,98 @@
+/*
+ * Sommaire latéral : colonne collante à partir de 60 rem ; en dessous, <details> « Dans ce chapitre ».
+ * Section active : data-actif / aria-current="location" posés par le script d'observation (docs/CLIENT.md §4) ;
+ * barre verticale or-encre (l'or seul n'atteint pas 3:1 sur papier). Propriétaire : front-html-css.
+ */
+.sommaire-lateral {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+}
+
+.sommaire-details summary {
+  display: flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  padding-inline: var(--s-3);
+  border: 1px solid var(--color-filet);
+  font-size: var(--t-label);
+  font-weight: var(--fw-fort);
+  letter-spacing: var(--ls-surtitre);
+  text-transform: uppercase;
+  cursor: pointer;
+  list-style: none;
+}
+
+.sommaire-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.sommaire-details[open] summary {
+  border-color: var(--color-encre);
+}
+
+.sommaire ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sommaire li {
+  margin: 0;
+}
+
+.sommaire a {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  align-items: baseline;
+  min-block-size: 2.75rem;
+  padding: var(--s-2) var(--s-3);
+  border-inline-start: 2px solid transparent;
+  text-decoration: none;
+  line-height: 1.35;
+}
+
+.sommaire-num {
+  font-family: var(--font-serif);
+  font-style: normal;
+  color: var(--texte-doux);
+  font-variant-numeric: var(--chiffres-tableau);
+}
+
+@media (hover: hover) {
+  .sommaire a:hover {
+    border-inline-start-color: var(--color-filet);
+    color: var(--color-encre);
+  }
+}
+
+.sommaire a:active {
+  color: var(--color-rouge-fonce);
+}
+
+.sommaire a[data-actif],
+.sommaire a[aria-current="location"] {
+  border-inline-start-color: var(--color-encre);
+  font-weight: var(--fw-fort);
+  color: var(--color-encre);
+}
+
+@media (min-width: 60rem) {
+  .sommaire-lateral {
+    position: sticky;
+    top: calc(var(--hauteur-entete-reduite) + var(--s-5));
+    align-self: start;
+  }
+}
+
+/* Bureau : liste toujours visible, bouton masqué (si le navigateur sait forcer le contenu d'un <details> fermé). */
+@supports selector(::details-content) {
+  @media (min-width: 60rem) {
+    .sommaire-details::details-content {
+      content-visibility: visible;
+      display: block;
+    }
+    .sommaire-details summary {
+      display: none;
+    }
+  }
+}

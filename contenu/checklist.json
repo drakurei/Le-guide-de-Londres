@@ -1,0 +1,48 @@
+{
+  "groupes": [
+    {
+      "id": "avant-de-reserver",
+      "titre": "Avant de réserver",
+      "elements": [
+        {
+          "id": "documents",
+          "libelle": "Vérifier que ton passeport ou ta pièce d’identité te permet d’entrer au Royaume-Uni",
+          "verification": { "statut": "a-verifier", "source": "https://www.gov.uk/eta/apply", "note": "Règle de validité des documents non vérifiée (ETAPE-1-VERIFICATION.md, 2026-12-16)." }
+        },
+        {
+          "id": "eta",
+          "libelle": "Vérifier si une ETA t’est demandée, et la demander uniquement sur le site officiel",
+          "verification": { "statut": "a-verifier", "source": "https://www.gov.uk/eta/apply", "note": "Relevé du 2026-12-16 via service-public.gouv.fr et info.gouv.fr ; page gov.uk non lue en entier." }
+        },
+        { "id": "dates", "libelle": "Choisir tes dates en regardant la météo de la période" },
+        { "id": "assurance", "libelle": "Relire ce que couvre ton assurance de voyage" }
+      ]
+    },
+    {
+      "id": "une-semaine-avant",
+      "titre": "Une semaine avant",
+      "elements": [
+        { "id": "relire-officiel", "libelle": "Relire les informations officielles d’entrée : elles ont pu changer depuis ta réservation" },
+        { "id": "carte-bancaire", "libelle": "Vérifier que ta carte bancaire fonctionne à l’étranger et en sans contact" },
+        { "id": "trajets", "libelle": "Repérer comment tu paieras tes trajets sur place" }
+      ]
+    },
+    {
+      "id": "le-jour-du-depart",
+      "titre": "Le jour du départ",
+      "elements": [
+        { "id": "papiers", "libelle": "Garder ton passeport ou ta pièce d’identité à portée de main" },
+        {
+          "id": "confirmation-eta",
+          "libelle": "Garder la confirmation de ton ETA, si elle te concerne",
+          "verification": { "statut": "a-verifier", "source": "https://www.gov.uk/eta/apply", "note": "À confirmer sur la page officielle." }
+        },
+        {
+          "id": "prise",
+          "libelle": "Emporter un adaptateur de prise si ton chargeur en a besoin",
+          "verification": { "statut": "a-verifier", "note": "Prises du Royaume-Uni : non vérifié (ETAPE-1-VERIFICATION.md)." }
+        }
+      ]
+    }
+  ]
+}

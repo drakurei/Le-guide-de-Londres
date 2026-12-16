@@ -1,0 +1,174 @@
+/*
+ * Pages de rubrique, mentions légales et 404 : en-tête de chapitre, grille sommaire + contenu.
+ * Propriétaire : front-html-css.
+ */
+.page-tete {
+  max-inline-size: var(--largeur-max);
+  margin-inline: auto;
+  padding: var(--s-7) var(--marge) var(--s-8);
+}
+
+.page-tete[data-photo="oui"] {
+  padding-block-end: 0;
+}
+
+.page-tete-corps {
+  max-inline-size: 60rem;
+}
+
+/* En-tête « article de revue » : grand numéro romain, titre sur plusieurs lignes équilibrées, chapô de 3 lignes au plus,
+   mise à jour datée. Aucune étiquette en double : le surtitre porte « Chapitre NN ». */
+.page-tete h1 {
+  font-size: var(--t-h1);
+  max-inline-size: 18ch;
+}
+
+.page-tete .chapo {
+  margin-block-start: var(--s-6);
+}
+
+/* Numéro de chapitre : romain, encre, graisse folio (jamais or-encre sur une grande taille). */
+.folio {
+  margin: var(--s-6) 0 var(--s-2);
+  font-size: var(--t-folio);
+  font-style: normal;
+  font-weight: var(--fw-folio);
+  line-height: var(--lh-folio);
+  letter-spacing: var(--ls-folio);
+  color: var(--texte-folio);
+  font-variant-numeric: var(--chiffres-tableau);
+}
+
+.page-tete .surtitre {
+  padding-block-start: var(--s-3);
+  border-top: var(--filet-fin) solid var(--color-encre);
+  inline-size: max-content;
+  max-inline-size: 100%;
+}
+
+/* Fiche « En bref » : trois lignes calculées sur le contenu rendu (lecture, vérification, sources), filets d'encre. */
+.en-bref {
+  margin-block-start: var(--s-6);
+  max-inline-size: 36rem;
+  padding-block: var(--s-4);
+  border-block: var(--filet-fin) solid var(--color-encre);
+}
+
+.en-bref .etiquette {
+  margin: 0 0 var(--s-3);
+}
+
+.en-bref dl {
+  display: grid;
+  grid-template-columns: minmax(6rem, max-content) minmax(0, 1fr);
+  gap: var(--s-2) var(--s-5);
+  margin: 0;
+}
+
+.en-bref dt {
+  font-family: var(--font-sans);
+  font-size: var(--t-credit);
+  font-weight: var(--fw-fort);
+  color: var(--color-encre-douce);
+}
+
+.en-bref dd {
+  margin: 0;
+  font-size: 1rem;
+  font-variant-numeric: var(--chiffres-tableau);
+}
+
+@media (max-width: 29.9375rem) {
+  .en-bref dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .en-bref dd {
+    margin-block-end: var(--s-2);
+  }
+}
+
+.page-tete-tampon {
+  margin-block-start: var(--s-5);
+}
+
+/* Fil d'Ariane */
+.fil ol {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-sans);
+  font-size: var(--t-credit);
+  color: var(--color-encre-douce);
+}
+
+.fil li {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+}
+
+.fil li + li::before {
+  content: "/";
+  content: "/" / "";
+  margin-inline: var(--s-2);
+}
+
+.fil a {
+  color: var(--color-encre-douce);
+}
+
+.fil [aria-current="page"] {
+  color: var(--color-encre);
+}
+
+/* Photo d'entête pleine largeur (21:9), dans le flux de l'en-tête */
+.page-tete > .photo {
+  margin-block: var(--s-8) 0;
+  margin-inline: calc(var(--marge) * -1);
+}
+
+.page-tete > .photo img {
+  aspect-ratio: 3 / 2;
+}
+
+@media (min-width: 45rem) {
+  .page-tete > .photo img {
+    aspect-ratio: 21 / 9;
+  }
+}
+
+.page-tete > .photo figcaption {
+  padding-inline: var(--marge);
+}
+
+/* Grille : sommaire collant + contenu */
+.rubrique-corps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-6) var(--gouttiere);
+  max-inline-size: var(--largeur-max);
+  margin: var(--s-8) auto 0;
+  padding-inline: var(--marge);
+}
+
+@media (min-width: 60rem) {
+  .rubrique-corps {
+    grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr);
+    column-gap: var(--s-7);
+  }
+  .rubrique-corps[data-mise="simple"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.contenu {
+  min-inline-size: 0;
+}
+
+/* 404 */
+.page-tete[data-page="introuvable"] {
+  padding-block: var(--s-9);
+}

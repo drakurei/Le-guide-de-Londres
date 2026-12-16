@@ -1,0 +1,65 @@
+{
+  "gabarit": "accueil",
+  "statut": "brouillon",
+  "etiquette": "Chapitres 01 et 02",
+  "titre": "Londres commence avant le départ.",
+  "chapo": "Papiers, argent, transports : ce qu’il faut régler avant de monter dans le train ou l’avion, et ce qui peut attendre d’être sur place.",
+  "photoCouverture": "westminster-crepuscule",
+  "sections": [
+    {
+      "id": "ouverture",
+      "titre": "Mot d’ouverture",
+      "blocs": [
+        { "type": "paragraphe", "texte": "Ce guide est indépendant. Chaque information pratique porte la date de sa dernière vérification et renvoie vers sa source." },
+        {
+          "type": "encadre",
+          "variante": "conseil",
+          "etiquette": "En marge",
+          "blocs": [
+            { "type": "paragraphe", "texte": "Une règle d’entrée, un tarif ou un horaire peut changer. Avant de réserver, ouvre le lien vers la source officielle." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sommaire",
+      "titre": "Au sommaire de ce numéro",
+      "blocs": [
+        { "type": "appel", "libelle": "Ce qu’il faut avoir réglé avant de partir", "route": "preparer-son-voyage" },
+        { "type": "appel", "libelle": "Se déplacer sans y penser", "route": "transports" }
+      ]
+    },
+    {
+      "id": "interlude",
+      "titre": "Interlude : Tower Bridge",
+      "blocs": [
+        { "type": "photo", "media": "tower-bridge-crepuscule", "legende": "Tower Bridge à l’heure bleue." }
+      ]
+    },
+    {
+      "id": "index-transports",
+      "titre": "Dans Transports",
+      "blocs": [
+        { "type": "appel", "libelle": "Oyster ou carte bancaire sans contact : comparer", "route": "oyster-ou-sans-contact" },
+        { "type": "appel", "libelle": "Le métro", "route": "transports#metro" },
+        { "type": "appel", "libelle": "L’Elizabeth line", "route": "transports#elizabeth-line" },
+        { "type": "appel", "libelle": "Des aéroports au centre", "route": "aeroports-vers-le-centre" }
+      ]
+    },
+    {
+      "id": "checklist",
+      "titre": "Ta checklist, case par case.",
+      "blocs": [
+        { "type": "paragraphe", "texte": "Coche au fil des jours, du choix des dates au départ." },
+        { "type": "checklist" }
+      ]
+    },
+    {
+      "id": "a-paraitre",
+      "titre": "À paraître",
+      "blocs": [
+        { "type": "paragraphe", "texte": "Adresses, lieux à visiter, itinéraires, budget et conseils arrivent dans les prochains numéros." }
+      ]
+    }
+  ]
+}

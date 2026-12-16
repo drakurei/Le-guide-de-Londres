@@ -1,0 +1,10 @@
+{
+  "gabarit": "rubrique",
+  "statut": "brouillon",
+  "titre": "Passeport ou carte d’identité pour aller à Londres",
+  "chapo": "Quel document emporter, et jusqu’à quand doit-il être valable : la réponse viendra de la source officielle, pas de la mémoire.",
+  "sections": [
+    { "id": "documents-acceptes", "titre": "Documents acceptés", "blocs": [] },
+    { "id": "validite", "titre": "Validité à vérifier", "blocs": [] }
+  ]
+}

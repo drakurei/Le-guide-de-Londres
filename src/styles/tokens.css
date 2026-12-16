@@ -1,0 +1,326 @@
+/*
+ * Jetons de design. Propriétaire : design-ui. Source : direction artistique v2 (§2.2 à §4.1)
+ * et garde-fous anti-IA. Version : lot 1 de LONDRES-001.
+ *
+ * CONTRAT DE NOMS gelé en S0 : tous les jetons du contrat sont conservés tels quels
+ * (couleurs --color-*, polices --font-serif/-sans, --t-*, --s-1 à --s-11, --d-*, --ease-*,
+ * --breakpoint-*). Les ajouts ci-dessous ne renomment rien.
+ *
+ * Le thème par défaut de Tailwind est neutralisé (couleurs, ombres, rayons, polices) :
+ * pas de kit générique, rayons 0 à 2 px, aucune ombre sur les cartes et boutons.
+ *
+ * POLICES : Newsreader (variable, axes opsz et wght) et Hanken Grotesk (variable, wght) sont
+ * auto-hébergées (src/styles/polices.css) et en tête de pile ; le repli système suit.
+ * font-optical-sizing: auto fait suivre l'axe opsz à la taille : ne jamais le désactiver.
+ * Non vérifié dans les fichiers : présence des fonctionnalités onum, lnum, tnum, smcp, c2sc
+ * (voir docs/DESIGN-JETONS.md).
+ *
+ * CONTRASTES (AA : 4,5:1 pour le texte courant, 3:1 pour le grand texte et les composants).
+ * Formule WCAG 2.x :
+ *   canal c (0 à 1) : lin = c / 12,92 si c <= 0,03928, sinon ((c + 0,055) / 1,055) ^ 2,4
+ *   luminance L = 0,2126 R_lin + 0,7152 G_lin + 0,0722 B_lin
+ *   ratio = (L_clair + 0,05) / (L_sombre + 0,05)
+ * Calculs faits à la main (aucun script lancé dans ce lot), puis recoupés sur les valeurs
+ * de la DA v2 §2.2. À rejouer par outil avant la recette. Luminances :
+ *   nuit 0,0072 · nuit-2 0,0163 · papier 0,883 · papier-2 0,786 · rouge 0,108 · or 0,388
+ *   brume 0,538 · encre-douce 0,085 · or-encre 0,118
+ * Paires autorisées (ratio calculé) :
+ *   papier / nuit 16,3 (AAA) · papier / nuit-2 14,1 (AAA) · brume / nuit 10,3 · brume / nuit-2 8,9
+ *   or / nuit 7,7 · or / nuit-2 6,6 · encre / papier 15,8 (AAA)
+ *   encre-douce / papier 6,9 · encre-douce / papier-2 6,2
+ *   or-encre / papier 5,5 · or-encre / papier-2 5,0
+ *   rouge / papier 5,9 · rouge / papier-2 5,3 · papier / rouge 5,9 (texte de bouton)
+ *   rouge-fonce / papier 8,1
+ * Paires INTERDITES en texte : rouge / nuit 2,8 · or / papier 2,1 · neutre-400 et plus clair
+ * sur papier · neutre-500 et plus sombre sur nuit.
+ */
+@theme static {
+  --color-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --radius-*: initial;
+  --font-*: initial;
+
+  /* Palette de marque (noms du contrat) */
+  --color-nuit: #0A1428;          /* fond sombre principal, focus sur papier */
+  --color-nuit-2: #112240;        /* surfaces sur fond sombre */
+  --color-nuit-3: #1C3560;        /* filets et survols sur fond sombre, jamais en texte */
+  --color-papier: #F6F1E7;        /* fond de lecture, texte sur nuit */
+  --color-papier-2: #ECE5D4;      /* encadrés, lignes survolées */
+  --color-filet: #D9CFB6;         /* filets fins sur papier, jamais en texte */
+  --color-encre: #101828;         /* texte principal sur papier */
+  --color-encre-douce: #4A5268;   /* texte secondaire sur papier */
+  --color-brume: #B9C2D6;         /* texte secondaire sur nuit */
+  --color-rouge: #B3202D;         /* action principale, signal ; jamais en texte sur nuit */
+  --color-rouge-fonce: #8E1823;   /* survol et appui du rouge, erreurs */
+  --color-or: #C9A24B;            /* accent rare : filets, folios et focus sur nuit ; jamais en texte sur papier */
+  --color-or-encre: #7A5C14;      /* petites capitales et folios sur papier ; jamais en fond */
+
+  /* Rampe de neutres teintée bleu nuit (teinte ~219°). Sert aux bordures, désactivés, fonds
+     d'outils. En texte : 600 à 950 sur papier, 50 à 200 sur nuit. */
+  --color-neutre-50: #F2F4F8;
+  --color-neutre-100: #E4E8F0;
+  --color-neutre-200: #CDD3E0;
+  --color-neutre-300: #AEB7CA;
+  --color-neutre-400: #8792AB;
+  --color-neutre-500: #66718B;
+  --color-neutre-600: #4A5268;    /* = encre-douce */
+  --color-neutre-700: #323A50;
+  --color-neutre-800: #1C2540;
+  --color-neutre-900: #101828;    /* = encre */
+  --color-neutre-950: #0A1428;    /* = nuit */
+
+  /* Polices : voir l'en-tête (polices.css porte les @font-face). */
+  --font-serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-sans: "Hanken Grotesk", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* Rayons : 0 par défaut, 2 px au maximum. Règle d'imbrication : rayon intérieur =
+     rayon extérieur moins l'espace qui les sépare (jamais négatif). */
+  --radius-0: 0;
+  --radius-1: 2px;
+  --radius-interne: 0;            /* 2 px - 4 px (--s-1) = 0 : un élément dans un conteneur à 2 px reste droit */
+
+  /* Ombres : aucune sur les cartes et boutons. Une seule, pour ce qui flotte au-dessus
+     du contenu (index plein écran, fenêtre), teintée nuit, sans lueur. */
+  --shadow-0: none;
+  --shadow-recouvrement: 0 1px 2px rgb(10 20 40 / 0.12), 0 8px 24px rgb(10 20 40 / 0.16);
+
+  /* Points de rupture (DA v2 §7) */
+  --breakpoint-sm: 30rem;
+  --breakpoint-md: 45rem;
+  --breakpoint-lg: 60rem;
+  --breakpoint-xl: 75rem;
+  --breakpoint-2xl: 90rem;
+
+  /* Courbes : deux seulement. --ease-out par défaut (entrées, survols). */
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+}
+
+:root {
+  color-scheme: light;
+
+  /* Rôles sémantiques : à préférer aux couleurs brutes dans les composants.
+     Trois rôles de texte sur papier, un sur nuit, un accent rare. */
+  --texte: var(--color-encre);
+  --texte-doux: var(--color-encre-douce);
+  --texte-marque: var(--color-or-encre);          /* surtitres, folios sur papier */
+  --texte-sur-nuit: var(--color-papier);
+  --texte-doux-sur-nuit: var(--color-brume);
+  --fond: var(--color-papier);
+  --fond-2: var(--color-papier-2);
+  --fond-nuit: var(--color-nuit);
+  --fond-nuit-2: var(--color-nuit-2);
+  --trait: var(--color-filet);                    /* filet sur papier */
+  --trait-sur-nuit: rgb(201 162 75 / 0.4);        /* or à 40 %, filet sur nuit */
+  --accent: var(--color-or);                      /* sur nuit seulement */
+  --action: var(--color-rouge);                   /* un seul bouton plein par écran */
+  --action-survol: var(--color-rouge-fonce);
+  --action-texte: var(--color-papier);
+  --signal-erreur: var(--color-rouge-fonce);
+  --texte-folio: var(--color-encre);              /* V3 : numéros de chapitre en encre, jamais or-encre sur 9 rem */
+  --focus: var(--color-nuit);                     /* sur papier */
+  --focus-sur-nuit: var(--color-or);
+  --focus-halo: var(--color-papier);              /* anneau net derrière le contour ; nuit sur surfaces sombres */
+  --focus-halo-largeur: 2px;
+
+  /* Échelle typographique éditoriale fluide (DA v2 §2.4, DIRECTION-V3 §3.3). Noms du contrat
+     conservés ; --t-h1 est resserré (display à part), les autres sont des ajouts. */
+  --t-display: clamp(3.25rem, 1rem + 9vw, 9.5rem);       /* titre de couverture : 52 à 152 px */
+  --t-credit: 0.8125rem;
+  --t-legende: 0.875rem;                                  /* légende de photo, italique */
+  --t-label: 0.75rem;
+  --t-surtitre: 0.75rem;
+  --t-corps: clamp(1.0625rem, 1rem + .3vw, 1.1875rem);
+  --t-chapo: clamp(1.25rem, 1.1rem + .7vw, 1.625rem);
+  --t-h3: clamp(1.375rem, 1.2rem + .8vw, 1.875rem);
+  --t-intertitre: var(--t-h3);
+  --t-h2: clamp(2rem, 1.5rem + 2.2vw, 3.5rem);
+  --t-h1: clamp(2.5rem, 1.2rem + 5vw, 6rem);              /* H1 de rubrique : 40 à 96 px */
+  --t-folio: clamp(4rem, 3rem + 6vw, 9rem);
+
+  /* Interlignes et chasse associés (le tracking dépend de la taille) */
+  --lh-display: 0.92;
+  --lh-credit: 1.4;
+  --lh-legende: 1.4;
+  --lh-label: 1.3;
+  --lh-corps: 1.6;
+  --lh-chapo: 1.4;
+  --lh-h3: 1.2;
+  --lh-intertitre: 1.2;
+  --lh-h2: 1.08;
+  --lh-h1: 0.98;
+  --lh-folio: 0.9;
+  --ls-display: -0.03em;
+  --ls-credit: 0.02em;
+  --ls-label: 0.06em;
+  --ls-surtitre: 0.06em;
+  --ls-corps: 0;
+  --ls-chapo: -0.005em;
+  --ls-h3: -0.01em;
+  --ls-h2: -0.015em;
+  --ls-h1: -0.025em;
+  --ls-folio: -0.03em;
+  --fw-normal: 400;               /* trois graisses au total : display, 400, 600 (plus de 500) */
+  --fw-fort: 600;
+  --fw-display: 350;              /* axe wght 200-800 : à régler à l'œil entre 300 et 400 */
+  --fw-folio: 350;
+
+  /* Axe optique de Newsreader (opsz 6 à 72 selon la police servie, à confirmer) : valeurs
+     forcées seulement pour le display (finesse à 150 px) et la légende (solidité à 14 px). */
+  --opsz-display: 72;
+  --opsz-legende: 10;
+
+  /* Chiffres : à l'ancienne dans le texte courant, alignés partout où l'on compare. */
+  --chiffres-texte: oldstyle-nums proportional-nums;
+  --chiffres-ui: lining-nums proportional-nums;
+  --chiffres-tableau: lining-nums tabular-nums;
+
+  /* Justification et césure : valeurs mobiles, redéfinies à partir de 45 rem (voir plus bas). */
+  --alignement-lecture: start;
+  --justif-mode: inter-word;
+  --cesure-lecture: auto;
+  --cesure-limite: 6 3 3;         /* hyphenate-limit-chars : amélioration progressive */
+  --mesure-lecture: 66ch;
+
+  /* Espacements sur une grille de 4 px (DA v2 §2.3). Noms du contrat.
+     Dans un groupe : --s-1 à --s-4. Entre groupes : --s-5 et plus. */
+  --s-1: 0.25rem;   /*   4 px */
+  --s-2: 0.5rem;    /*   8 px */
+  --s-3: 0.75rem;   /*  12 px */
+  --s-4: 1rem;      /*  16 px */
+  --s-5: 1.5rem;    /*  24 px */
+  --s-6: 2rem;      /*  32 px */
+  --s-7: 3rem;      /*  48 px */
+  --s-8: 4rem;      /*  64 px */
+  --s-9: 6rem;      /*  96 px */
+  --s-10: 8rem;     /* 128 px */
+  --s-11: 12rem;    /* 192 px */
+
+  /* Grille et gabarits */
+  --gouttiere: clamp(16px, 2vw, 32px);
+  --marge: clamp(20px, 5vw, 96px);
+  --largeur-max: 1440px;
+  --colonne-lecture: 40rem;
+  --hauteur-entete: 5.5rem;       /* 88 px en haut de page */
+  --hauteur-entete-reduite: 4rem; /* 64 px après défilement */
+  --cible-min: 2.75rem;           /* 44 px : taille minimale d'une cible tactile */
+
+  /* Traits */
+  --filet-fin: 1px;
+  --filet-fort: 1.5px;
+  --filet-tampon: 3px double var(--color-or-encre);   /* cadre du tampon de vérification (sur nuit : redéfinir en or) */
+  --focus-largeur: 2px;
+  --focus-decalage: 3px;
+
+  /* Durées (DA v2 §4.1). Noms du contrat. Par défaut : --d-base. */
+  --d-instant: 100ms;             /* appui */
+  --d-fast: 180ms;                /* couleur, flèche */
+  --d-base: 260ms;                /* soulignement, état */
+  --d-slow: 600ms;                /* apparition au défilement */
+  --d-scene: 900ms;               /* grands visuels */
+  --d-couverture: 1600ms;         /* image de couverture au chargement, une seule fois */
+  --decalage: 90ms;               /* écart entre deux éléments de l'entrée au chargement */
+
+  /* Amplitudes de mouvement (16 px au maximum hors couverture) */
+  --amplitude-apparition: 1rem;
+  --amplitude-entree: 0.875rem;
+
+  /* Couches (z-index). Un seul registre, ne pas inventer d'autres valeurs. */
+  --z-base: 0;
+  --z-contenu: 1;
+  --z-collant: 100;               /* en-tête, sommaire latéral */
+  --z-menu: 200;                  /* index plein écran */
+  --z-dialogue: 300;
+  --z-saut: 400;                  /* lien d'évitement, toujours au-dessus */
+
+  /* Typographie globale : taille optique suivie automatiquement, crénage, chiffres à l'ancienne. */
+  font-optical-sizing: auto;
+  font-kerning: normal;
+  font-variant-numeric: var(--chiffres-texte);
+}
+
+/* Interface en sans-serif, tableaux et dates : chiffres alignés (jamais à l'ancienne). */
+:where(nav, button, table, th, td, time, .bouton, .surtitre, .etiquette, .mise-a-jour, input, select, textarea) {
+  font-variant-numeric: var(--chiffres-ui);
+}
+:where(table, th, td, time, .chiffres-tableau) {
+  font-variant-numeric: var(--chiffres-tableau);
+}
+
+/* Colonnes de lecture justifiées à partir de 45 rem (63 à 68 caractères) ; à gauche en dessous. */
+@media (min-width: 45rem) {
+  :root {
+    --alignement-lecture: justify;
+  }
+}
+
+/* ---------- Utilitaires typographiques (jetons appliqués ; balisage : docs/DESIGN-JETONS.md) ---------- */
+.lecture {
+  max-inline-size: var(--mesure-lecture);
+  text-align: var(--alignement-lecture);
+  text-justify: var(--justif-mode);
+  hyphens: var(--cesure-lecture);
+  hyphenate-limit-chars: var(--cesure-limite);
+  text-wrap: pretty;
+  line-height: var(--lh-corps);
+}
+
+.titre-display {
+  font-size: var(--t-display);
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+  font-weight: var(--fw-display);
+  font-variation-settings: "opsz" var(--opsz-display);
+  font-variant-numeric: lining-nums;
+  text-wrap: balance;
+  hyphens: manual;
+}
+
+.etiquette {
+  font-family: var(--font-sans);
+  font-size: var(--t-surtitre);
+  font-weight: var(--fw-fort);
+  line-height: var(--lh-label);
+  letter-spacing: var(--ls-surtitre);
+  text-transform: uppercase;
+}
+
+/* À n'utiliser que si le sous-ensemble de police contient smcp/c2sc (non vérifié). */
+.etiquette-pc {
+  font-family: var(--font-sans);
+  font-size: calc(var(--t-surtitre) * 1.15);
+  font-weight: var(--fw-fort);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.04em;
+}
+
+.legende-typo {
+  font-style: italic;
+  font-size: var(--t-legende);
+  line-height: var(--lh-legende);
+  font-variation-settings: "opsz" var(--opsz-legende);
+}
+
+/* Lettrine : une par page, romaine, couleur encre, sans espace parasite après la lettre. */
+.lettrine::first-letter {
+  float: left;
+  font-style: normal;
+  font-weight: var(--fw-display);
+  color: var(--texte);
+  font-size: 3.6em;
+  line-height: 0.8;
+  padding-block-start: 0.06em;
+  margin-inline-end: 0.04em;
+}
+@supports (initial-letter: 3) {
+  .lettrine::first-letter {
+    float: none;
+    initial-letter: 3;
+    font-size: inherit;
+    line-height: inherit;
+    padding-block-start: 0;
+  }
+}

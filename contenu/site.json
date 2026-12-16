@@ -1,0 +1,16 @@
+{
+  "nom": "Londres, le guide",
+  "urlBase": "",
+  "navigation": [
+    { "route": "preparer-son-voyage", "libelle": "Préparer son voyage" },
+    { "route": "transports", "libelle": "Transports" }
+  ],
+  "aParaitre": [
+    { "libelle": "Adresses", "etape": 2 },
+    { "libelle": "Que visiter", "etape": 2 },
+    { "libelle": "Itinéraires", "etape": 3 },
+    { "libelle": "Budget", "etape": 3 },
+    { "libelle": "Conseils", "etape": 3 }
+  ],
+  "pied": { "phrase": "Guide indépendant. Chaque information pratique est datée." }
+}

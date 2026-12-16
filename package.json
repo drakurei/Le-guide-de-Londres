@@ -1,0 +1,40 @@
+{
+  "name": "london-travel-guide",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Londres, le guide : site statique pré-rendu (React + Vite), en français.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "images": "node scripts/images.mjs",
+    "build": "npm run images && vite build && vite build --ssr src/serveur/entree-serveur.tsx --outDir dist-ssr && node scripts/prerendu.mjs",
+    "build:production": "npm run images && vite build && vite build --ssr src/serveur/entree-serveur.tsx --outDir dist-ssr && node scripts/prerendu.mjs --production",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "controle": "npm run typecheck && npm run test && npm run build"
+  },
+  "dependencies": {
+    "@fontsource-variable/hanken-grotesk": "5.3.1",
+    "@fontsource-variable/newsreader": "5.3.1",
+    "lucide-react": "1.93.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "sharp": "0.35.6",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.0.2",
+    "vite": "8.4.4",
+    "vitest": "5.1.2",
+    "zod": "4.6.7"
+  }
+}

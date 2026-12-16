@@ -1,0 +1,102 @@
+{
+  "accueil": {
+    "statut": "provisoire",
+    "title": "Londres, le guide : préparer ton séjour à Londres",
+    "description": "Documents, ETA, transports : ce qu’il faut régler avant de partir à Londres. Chaque information pratique est datée et renvoie à sa source.",
+    "h1": "Londres commence avant le départ.",
+    "canonical": "/",
+    "ogType": "website",
+    "ogTitle": "Londres, le guide : préparer ton séjour à Londres",
+    "ogDescription": "Documents, ETA, transports : ce qu’il faut régler avant de partir à Londres. Chaque information pratique est datée et renvoie à sa source."
+  },
+  "preparer-son-voyage": {
+    "statut": "provisoire",
+    "title": "Préparer son voyage à Londres : checklist et démarches",
+    "description": "Passeport, ETA, bonne période, météo, monnaie, prises, budget et applis : la checklist pour préparer ton voyage à Londres, avec sources officielles.",
+    "h1": "Préparer son voyage à Londres",
+    "canonical": "/preparer-son-voyage/",
+    "ogType": "article",
+    "ogTitle": "Préparer son voyage à Londres : checklist et démarches",
+    "ogDescription": "Passeport, ETA, bonne période, météo, monnaie, prises, budget et applis : la checklist pour préparer ton voyage à Londres, avec sources officielles."
+  },
+  "eta-londres": {
+    "statut": "provisoire",
+    "title": "ETA pour Londres : qui doit la demander, et où ?",
+    "description": "L’ETA est l’autorisation de voyage électronique pour le Royaume-Uni. Comprends si tu es concerné et demande-la uniquement sur le site officiel.",
+    "h1": "ETA pour Londres : l’autorisation de voyage",
+    "canonical": "/preparer-son-voyage/eta-londres/",
+    "ogType": "article",
+    "ogTitle": "ETA pour Londres : qui doit la demander, et où ?",
+    "ogDescription": "L’ETA est l’autorisation de voyage électronique pour le Royaume-Uni. Comprends si tu es concerné et demande-la uniquement sur le site officiel."
+  },
+  "passeport-identite": {
+    "statut": "provisoire",
+    "title": "Passeport ou carte d’identité pour Londres ?",
+    "description": "Quels documents présenter pour entrer au Royaume-Uni et quelle validité vérifier : le point, avec lien vers la source officielle.",
+    "h1": "Passeport ou carte d’identité pour aller à Londres",
+    "canonical": "/preparer-son-voyage/passeport-identite/",
+    "ogType": "article",
+    "ogTitle": "Passeport ou carte d’identité pour Londres ?",
+    "ogDescription": "Quels documents présenter pour entrer au Royaume-Uni et quelle validité vérifier : le point, avec lien vers la source officielle."
+  },
+  "quand-partir": {
+    "statut": "provisoire",
+    "title": "Quand partir à Londres ? Le point saison par saison",
+    "description": "Printemps, été, automne ou hiver : ce qu’il faut savoir pour choisir la période de ton séjour à Londres.",
+    "h1": "Quand partir à Londres",
+    "canonical": "/preparer-son-voyage/quand-partir/",
+    "ogType": "article",
+    "ogTitle": "Quand partir à Londres ? Le point saison par saison",
+    "ogDescription": "Printemps, été, automne ou hiver : ce qu’il faut savoir pour choisir la période de ton séjour à Londres."
+  },
+  "transports": {
+    "statut": "provisoire",
+    "title": "Transports à Londres : métro, bus, Oyster et aéroports",
+    "description": "Métro, bus, Oyster ou sans contact, Elizabeth line, liaisons depuis les aéroports : de quoi t’y retrouver avant d’arriver à Londres.",
+    "h1": "Se déplacer à Londres : les transports",
+    "canonical": "/transports/",
+    "ogType": "article",
+    "ogTitle": "Transports à Londres : métro, bus, Oyster et aéroports",
+    "ogDescription": "Métro, bus, Oyster ou sans contact, Elizabeth line, liaisons depuis les aéroports : de quoi t’y retrouver avant d’arriver à Londres."
+  },
+  "oyster-ou-sans-contact": {
+    "statut": "provisoire",
+    "title": "Oyster ou sans contact à Londres : que choisir ?",
+    "description": "Carte Oyster ou carte bancaire sans contact : les différences pour payer tes trajets, et ce qu’il faut savoir avec une carte bancaire française.",
+    "h1": "Oyster ou paiement sans contact : que choisir ?",
+    "canonical": "/transports/oyster-ou-sans-contact/",
+    "ogType": "article",
+    "ogTitle": "Oyster ou sans contact à Londres : que choisir ?",
+    "ogDescription": "Carte Oyster ou carte bancaire sans contact : les différences pour payer tes trajets, et ce qu’il faut savoir avec une carte bancaire française."
+  },
+  "aeroports-vers-le-centre": {
+    "statut": "provisoire",
+    "title": "Des aéroports de Londres au centre-ville : les options",
+    "description": "Heathrow, Gatwick, Stansted, Luton, London City : les moyens de rejoindre le centre de Londres, aéroport par aéroport.",
+    "h1": "Des aéroports de Londres au centre-ville",
+    "canonical": "/transports/aeroports-vers-le-centre/",
+    "ogType": "article",
+    "ogTitle": "Des aéroports de Londres au centre-ville : les options",
+    "ogDescription": "Heathrow, Gatwick, Stansted, Luton, London City : les moyens de rejoindre le centre de Londres, aéroport par aéroport."
+  },
+  "mentions-legales": {
+    "statut": "provisoire",
+    "title": "Mentions légales et crédits photos | Londres, le guide",
+    "description": "Éditeur, hébergement, contact, confidentialité et crédits photos de Londres, le guide.",
+    "h1": "Mentions légales",
+    "canonical": "/mentions-legales/",
+    "ogType": "website",
+    "ogTitle": "Mentions légales et crédits photos",
+    "ogDescription": "Éditeur, hébergement, contact, confidentialité et crédits photos de Londres, le guide."
+  },
+  "introuvable": {
+    "statut": "valide",
+    "title": "Page introuvable | Londres, le guide",
+    "description": "Cette page n’existe pas, ou plus.",
+    "h1": "Cette page n’existe pas, ou plus.",
+    "canonical": null,
+    "ogType": "website",
+    "ogTitle": "Page introuvable",
+    "ogDescription": "Cette page n’existe pas, ou plus."
+  }
+}

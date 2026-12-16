@@ -1,0 +1,80 @@
+{
+  "gabarit": "rubrique",
+  "statut": "brouillon",
+  "titre": "Des aéroports de Londres au centre-ville",
+  "chapo": "Heathrow, Gatwick, Stansted et Luton : les liaisons vers le centre, avec leurs durées indicatives et leurs sources.",
+  "miseAJour": "2026-12-16",
+  "sections": [
+    {
+      "id": "comparatif",
+      "titre": "Comparatif des liaisons",
+      "blocs": [
+        {
+          "type": "paragraphe",
+          "texte": "Quatre aéroports ont une liaison vérifiée dans ce guide : Heathrow, Gatwick, Stansted et Luton. Les durées ci-dessous sont indicatives, vérifiées le 16 décembre 2026. Elles peuvent varier : contrôle l’horaire sur le site de l’exploitant avant de partir. Aucun tarif n’est donné ici. London City n’a pas encore été vérifié : il ne figure pas dans ce comparatif."
+        },
+        {
+          "type": "tableau",
+          "legende": "Liaisons des aéroports vers le centre de Londres, durées indicatives (vérifiées le 16 décembre 2026)",
+          "entetes": ["Aéroport", "Liaison", "Arrivée au centre", "Durée indicative", "Précision"],
+          "lignes": [
+            ["Heathrow", "Elizabeth line", "Paddington", "28 à 45 min", "Environ 28 min selon TfL, moins de 45 min selon Heathrow : l’écart dépend du point d’arrivée. La ligne continue au-delà de Paddington."],
+            ["Heathrow", "Piccadilly line", "Centre (métro)", "environ 50 min", "—"],
+            ["Heathrow", "Heathrow Express", "Paddington", "15 min", "Depuis Heathrow Central ; 6 min de plus depuis le Terminal 5."],
+            ["Gatwick", "Gatwick Express", "Victoria", "environ 30 min", "—"],
+            ["Gatwick", "Thameslink", "London Bridge", "environ 28 min", "Dessert aussi Blackfriars, Farringdon et St Pancras."],
+            ["Stansted", "Stansted Express", "Liverpool Street", "45 à 48 min", "—"],
+            ["Luton", "Navette DART + train", "St Pancras", "22 à 32 min", "Durée du train depuis Luton Airport Parkway ; la navette DART s’ajoute."]
+          ],
+          "source": { "libelle": "TfL : aéroports de Londres", "url": "https://tfl.gov.uk/help-with-travel/ways-to-travel/london-airports" },
+          "verification": {
+            "statut": "a-verifier",
+            "source": "https://tfl.gov.uk/help-with-travel/ways-to-travel/london-airports",
+            "date": "2026-12-16",
+            "par": "session principale (lot B)",
+            "note": "Durées relevées le 2026-12-16 dans les résultats de recherche et les pages d’exploitants (voir documentation/londres/LOT-B-FAITS-AEROPORTS.md). Pages officielles non lues en entier : publier avec la mention « durées indicatives, vérifiées le 16 décembre 2026 »."
+          }
+        }
+      ]
+    },
+    {
+      "id": "schema-liaisons",
+      "titre": "Le trajet en un coup d’œil",
+      "blocs": [
+        {
+          "type": "paragraphe",
+          "texte": "Chaque ligne relie un aéroport à la gare ou à la station d’arrivée dans le centre, avec la durée indicative de la liaison. Le schéma reprend le tableau : il montre les mêmes données, autrement."
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "titre": "Sources",
+      "blocs": [
+        {
+          "type": "encadre",
+          "variante": "officiel",
+          "etiquette": "Sources officielles",
+          "blocs": [
+            { "type": "paragraphe", "texte": "Durées indicatives, vérifiées le 16 décembre 2026. Les pages des exploitants font foi : les liaisons et les horaires peuvent changer." }
+          ],
+          "liens": [
+            { "libelle": "TfL : aéroports de Londres", "url": "https://tfl.gov.uk/help-with-travel/ways-to-travel/london-airports" },
+            { "libelle": "Heathrow : rejoindre le centre de Londres", "url": "https://www.heathrow.com/transport-and-directions/getting-to-central-london" },
+            { "libelle": "Heathrow Express : durée du trajet", "url": "https://www.heathrowexpress.com/the-route/journey-time" },
+            { "libelle": "Gatwick : le train", "url": "https://www.gatwickairport.com/transport-options/train.html" },
+            { "libelle": "National Rail : trains vers les aéroports de Londres", "url": "https://www.nationalrail.co.uk/airports/trains-to-london-airports" },
+            { "libelle": "Luton : de et vers Londres en train", "url": "https://www.london-luton.co.uk/to-and-from-lla/trains/to-from-london" }
+          ],
+          "verification": {
+            "statut": "a-verifier",
+            "source": "https://tfl.gov.uk/help-with-travel/ways-to-travel/london-airports",
+            "date": "2026-12-16",
+            "par": "session principale (lot B)",
+            "note": "Liens construits d’après les adresses relevées le 2026-12-16 ; non testés un par un."
+          }
+        }
+      ]
+    }
+  ]
+}

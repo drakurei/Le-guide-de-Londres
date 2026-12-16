@@ -1,0 +1,77 @@
+/*
+ * Schéma SVG des liaisons aéroport → centre (SchemaLiaisons.tsx). Propriétaire : front-html-css.
+ * Couleurs : jetons seulement. Pas de rond, pas de couleur de ligne de réseau, pas d'ombre.
+ */
+.schema {
+  margin-block: var(--s-6);
+  padding: var(--s-5);
+  background: var(--color-papier-2);
+  border-top: var(--filet-tampon);
+  text-align: start;
+  hyphens: manual;
+}
+
+.schema-svg {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 26rem;
+  block-size: auto;
+  overflow: visible;
+}
+
+.schema-svg text {
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  fill: var(--color-encre);
+  font-variant-numeric: var(--chiffres-tableau);
+}
+
+.schema-aeroport,
+.schema-gare {
+  font-weight: var(--fw-fort);
+  font-size: 16px;
+}
+
+.schema-trait {
+  stroke: var(--color-encre);
+  stroke-width: 1.5;
+}
+
+.schema-depart,
+.schema-fleche {
+  fill: var(--color-encre);
+}
+
+.schema-trajet {
+  fill: var(--color-encre-douce);
+}
+
+.schema-svg .schema-duree {
+  fill: var(--color-or-encre);
+  font-weight: var(--fw-fort);
+}
+
+.schema-separation {
+  stroke: var(--color-filet);
+  stroke-width: 1;
+}
+
+.schema figcaption {
+  margin-block-start: var(--s-4);
+  max-inline-size: 38rem;
+}
+
+@media (forced-colors: active) {
+  .schema-svg text,
+  .schema-svg .schema-duree {
+    fill: CanvasText;
+  }
+  .schema-trait,
+  .schema-separation {
+    stroke: CanvasText;
+  }
+  .schema-depart,
+  .schema-fleche {
+    fill: CanvasText;
+  }
+}

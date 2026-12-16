@@ -1,0 +1,22 @@
+/*
+ * Feuille principale (un seul fichier CSS livré). Propriétaire : front-html-css.
+ * Tailwind v4 sert de moteur, cantonné aux fichiers CSS : `source(none)` désactive l'analyse
+ * des gabarits, donc aucune classe utilitaire n'est générée depuis le JSX. `@apply` reste
+ * possible dans les fichiers CSS. Ordre des imports = ordre de la cascade.
+ */
+@import "tailwindcss" source(none);
+@import "./polices.css";
+@import "./tokens.css";
+@import "./base.css";
+@import "./composants/entete.css";
+@import "./composants/boutons.css";
+@import "./composants/photo.css";
+@import "./composants/blocs.css";
+@import "./composants/schema.css";
+@import "./composants/cartes.css";
+@import "./composants/checklist.css";
+@import "./composants/sommaire.css";
+@import "./composants/pied.css";
+@import "./pages/accueil.css";
+@import "./pages/rubrique.css";
+@import "./animations.css";

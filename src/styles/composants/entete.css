@@ -1,0 +1,198 @@
+/*
+ * En-tête collant sur TOUTES les pages (DIRECTION-V3 A5) : un seul élément `.entete`, identique partout, porteur du nom de
+ * transition de vue (animations.css) : il reste en place pendant le changement de page.
+ *  - pages de rubrique : sticky, nuit plein, filet bas ;
+ *  - accueil : fixe, transparent sur la photo ; le script de front-js-ts pose data-etat="defile" après ~120 px de
+ *    défilement et design-ui lui donne le fond nuit (animations.css, couleur seule, aucune hauteur animée).
+ * Une seule ligne à partir de 1100 px (68,75 rem), puis menu burger. Sans script, la navigation reste visible sur une
+ * seconde ligne (contrat docs/CLIENT.md §1 : bouton `hidden` retiré par le script, data-ouvert posé sur le panneau).
+ * Graisses : 400 et 600 seulement. Propriétaire : front-html-css.
+ */
+.entete {
+  --focus: var(--color-papier);
+  --focus-halo: var(--color-nuit);
+  --souligne: var(--color-or);
+  position: sticky;
+  top: 0;
+  z-index: var(--z-collant);
+  background: var(--color-nuit);
+  color: var(--color-papier);
+  border-bottom: var(--filet-fin) solid var(--filet-sombre);
+  font-family: var(--font-sans);
+}
+
+/* Accueil : en-tête fixe et transparent, posé sur la couverture. Même élément, même hauteur : pas de saut au changement de page. */
+:where(body[data-gabarit="accueil"]) .entete {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  background: transparent;
+  border-bottom-color: transparent;
+}
+
+/* Sentinelle de l'observateur : 120 px en haut de page, sans effet sur la mise en page ni sur les clics. */
+.entete-sentinelle {
+  position: absolute;
+  inset: 0 auto auto 0;
+  inline-size: 1px;
+  block-size: 120px;
+  pointer-events: none;
+}
+
+.entete-interne {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: var(--s-6);
+  max-inline-size: var(--largeur-max);
+  margin-inline: auto;
+  padding-inline: var(--marge);
+  min-block-size: var(--hauteur-entete-reduite);
+}
+
+.marque {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--cible-min);
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  letter-spacing: var(--ls-h3);
+  text-decoration: none;
+  color: var(--color-papier);
+}
+
+.marque em {
+  font-style: italic;
+  margin-inline-start: 0.25em;
+}
+
+.marque-virgule {
+  color: var(--color-or);
+}
+
+@media (hover: hover) {
+  .marque:hover {
+    color: var(--color-papier-2);
+  }
+}
+
+.nav {
+  flex-basis: 100%;
+  padding-block-end: var(--s-3);
+}
+
+.nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav a,
+.nav-texte {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--cible-min);
+  font-size: 0.9375rem;
+  font-weight: var(--fw-normal);
+  letter-spacing: 0.01em;
+  color: var(--color-papier);
+  text-decoration: none;
+}
+
+.nav-texte {
+  color: var(--color-brume);
+}
+
+/* Soulignement qui se trace : classe .souligne-anime (animations.css). Page courante : aria-current. */
+.nav a.souligne-anime::after {
+  inset: auto 0 0.5rem 0;
+}
+
+.nav a[aria-current] {
+  font-weight: var(--fw-fort);
+}
+
+.nav a[aria-current]::after {
+  transform: scaleX(1);
+}
+
+@media (hover: hover) {
+  .nav a:hover {
+    color: var(--color-papier);
+  }
+}
+
+.nav a:active {
+  color: var(--color-papier-2);
+}
+
+/* Bouton burger : `hidden` dans le HTML (le script le montre) ; jamais affiché dès 1100 px. */
+.menu-bouton {
+  display: none;
+  align-items: center;
+  gap: var(--s-2);
+  min-block-size: var(--cible-min);
+  min-inline-size: var(--cible-min);
+  padding: 0 var(--s-3);
+  background: transparent;
+  color: var(--color-papier);
+  border: var(--filet-fin) solid color-mix(in srgb, var(--color-papier) 40%, transparent);
+  border-radius: 0;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: var(--fw-fort);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .menu-bouton:hover {
+    border-color: var(--color-papier);
+  }
+}
+
+.menu-bouton:active {
+  background: var(--color-nuit-2);
+}
+
+/* Sous 1100 px : burger. Le script retire `hidden` du bouton et pose data-ouvert="true|false" sur le panneau. */
+@media (max-width: 68.7499rem) {
+  .menu-bouton:not([hidden]) {
+    display: inline-flex;
+  }
+  html.js .nav[data-menu-panneau][data-ouvert="false"] {
+    display: none;
+  }
+  html.js .nav ul {
+    flex-direction: column;
+    gap: 0;
+  }
+  html.js .nav a,
+  html.js .nav-texte {
+    min-block-size: 3.5rem;
+    inline-size: 100%;
+    font-size: 1.0625rem;
+  }
+  /* Menu ouvert sur l'accueil : fond nuit plein pour garder les liens lisibles sur la photo. */
+  .entete:has(.nav[data-ouvert="true"]) {
+    background: var(--color-nuit);
+  }
+}
+
+/* Une seule ligne dès 1100 px. */
+@media (min-width: 68.75rem) {
+  .entete-interne {
+    flex-wrap: nowrap;
+  }
+  .nav {
+    flex-basis: auto;
+    padding-block-end: 0;
+  }
+  .nav ul {
+    flex-wrap: nowrap;
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "gabarit": "rubrique",
+  "statut": "brouillon",
+  "titre": "ETA pour Londres : l’autorisation de voyage",
+  "chapo": "Ce que l’on sait à ce jour sur l’autorisation de voyage électronique, avec ses sources. À confirmer sur le site officiel avant de réserver.",
+  "sections": [
+    {
+      "id": "qui-est-concerne",
+      "titre": "Qui est concerné",
+      "blocs": [
+        {
+          "type": "encadre",
+          "variante": "officiel",
+          "blocs": [
+            { "type": "paragraphe", "texte": "Les voyageurs français, adultes, enfants et bébés, doivent avoir une ETA pour entrer au Royaume-Uni." }
+          ],
+          "liens": [{ "libelle": "Page officielle de l’ETA", "url": "https://www.gov.uk/eta/apply" }],
+          "verification": { "statut": "a-verifier", "source": "https://www.gov.uk/eta/apply", "note": "Relevé du 2026-12-16 via service-public.gouv.fr et info.gouv.fr (confiance élevée), page officielle non lue en entier. Voir documentation/londres/ETAPE-1-VERIFICATION.md. Indicatif, vérifie sur le site officiel." }
+        }
+      ]
+    },
+    {
+      "id": "demarche",
+      "titre": "Où la demander",
+      "blocs": [
+        {
+          "type": "paragraphe",
+          "texte": "La demande se fait uniquement sur le service officiel : le formulaire de [gov.uk](https://www.gov.uk/eta/apply) ou l’appli « UK ETA ».",
+          "verification": { "statut": "a-verifier", "source": "https://www.gov.uk/eta/apply", "note": "Extrait gov.uk lu le 2026-12-16, page non lue en entier." }
+        },
+        {
+          "type": "liste",
+          "elements": [
+            "Pas de remboursement.",
+            "Aucun autre site ne rend la décision plus rapide."
+          ],
+          "verification": { "statut": "a-verifier", "source": "https://www.gov.uk/eta/apply", "note": "Extrait gov.uk du 2026-12-16 (confiance élevée), page non lue en entier." }
+        },
+        {
+          "type": "paragraphe",
+          "texte": "De nombreux faux sites facturent plus cher : passe uniquement par gov.uk ou l’appli officielle.",
+          "verification": { "statut": "a-verifier", "source": "https://www.gov.uk/eta/apply", "note": "Mise en garde relevée le 2026-12-16, à confirmer." }
+        }
+      ]
+    },
+    {
+      "id": "prix-et-validite",
+      "titre": "Prix et durée de validité",
+      "blocs": [
+        {
+          "type": "encadre",
+          "variante": "a-confirmer",
+          "etiquette": "Prix et validité, à confirmer",
+          "blocs": [
+            { "type": "paragraphe", "texte": "**20 £** au 16 décembre 2026, à confirmer sur [gov.uk](https://www.gov.uk/eta). Le tarif a changé plusieurs fois (10 £, puis 16 £, puis 20 £) : vérifie le montant avant de payer." },
+            { "type": "paragraphe", "texte": "**Validité : 2 ans** à partir de l’octroi, ou jusqu’à l’expiration du passeport utilisé pour la demande, selon la première des deux échéances. L’ETA permet plusieurs voyages, pour des séjours de 6 mois au plus." },
+            { "type": "paragraphe", "texte": "Attends l’e-mail de confirmation avant de voyager. Les frais ne se paient qu’auprès du Home Office, donc méfie-toi des sites qui l’imitent." },
+            { "type": "paragraphe", "texte": "Pour la démarche elle-même : consulte [gov.uk](https://www.gov.uk/eta/apply)." }
+          ],
+          "liens": [
+            { "libelle": "gov.uk/eta", "url": "https://www.gov.uk/eta" },
+            { "libelle": "Faire la demande", "url": "https://www.gov.uk/eta/apply" },
+            { "libelle": "Vérifier son ETA", "url": "https://www.gov.uk/check-eta" }
+          ],
+          "verification": {
+            "statut": "a-verifier",
+            "source": "https://www.gov.uk/eta",
+            "note": "Prix 20 £ d’après gov.uk/eta et la fiche Home Office d’avril 2026, relevé le 2026-12-16 (voir documentation/londres/LOT-B-FAITS-AEROPORTS.md). Page gov.uk non lue en entier : reste à confirmer, aucune date de vérification affichée."
+          }
+        }
+      ]
+    }
+  ]
+}

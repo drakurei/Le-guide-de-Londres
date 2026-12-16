@@ -1,0 +1,54 @@
+{
+  "gabarit": "rubrique",
+  "statut": "brouillon",
+  "surtitre": "Chapitre 02",
+  "titre": "Se déplacer à Londres : les transports",
+  "chapo": "Métro, bus, Elizabeth line, Oyster ou carte bancaire : comment payer tes trajets et rejoindre le centre depuis les aéroports.",
+  "sections": [
+    {
+      "id": "metro",
+      "titre": "Le métro",
+      "blocs": []
+    },
+    {
+      "id": "bus",
+      "titre": "Le bus",
+      "blocs": [
+        {
+          "type": "paragraphe",
+          "texte": "Les trajets en bus comptent dans le plafond journalier du métro et du train.",
+          "verification": { "statut": "a-verifier", "source": "https://tfl.gov.uk/fares", "note": "Sites tiers cohérents entre eux, relevé du 2026-12-16 ; à confirmer sur tfl.gov.uk. Indicatif, vérifie sur le site officiel." }
+        },
+        {
+          "type": "paragraphe",
+          "texte": "Avec le Hopper, les trajets de bus ou de tram supplémentaires dans l’heure qui suit le premier passage n’ajoutent pas de nouveau tarif.",
+          "verification": { "statut": "a-verifier", "source": "https://tfl.gov.uk/fares", "note": "Relevé du 2026-12-16 via sites tiers ; à confirmer sur tfl.gov.uk." }
+        }
+      ]
+    },
+    {
+      "id": "oyster",
+      "titre": "Carte Oyster",
+      "blocs": [
+        { "type": "appel", "libelle": "Oyster ou carte bancaire sans contact : comparer", "route": "oyster-ou-sans-contact" }
+      ]
+    },
+    {
+      "id": "sans-contact",
+      "titre": "Paiement sans contact",
+      "blocs": []
+    },
+    {
+      "id": "elizabeth-line",
+      "titre": "Elizabeth line",
+      "blocs": []
+    },
+    {
+      "id": "aeroports",
+      "titre": "Depuis les aéroports",
+      "blocs": [
+        { "type": "appel", "libelle": "Des aéroports au centre : les options", "route": "aeroports-vers-le-centre" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,435 @@
+/*
+ * Blocs de contenu : sections numérotées (marge de revue), encadrés « Info officielle », mini-grille, tableaux,
+ * appels, crédits. Propriétaire : front-html-css.
+ * Pas de bordure gauche épaisse, pas d'ombre, pas de zébrage, pas de fond plein en en-tête de tableau.
+ */
+
+/* ---------- Section numérotée ---------- */
+.section {
+  padding-block: var(--s-8) 0;
+  border-top: 1px solid var(--color-filet);
+}
+
+.section:first-child {
+  border-top: 0;
+  padding-block-start: 0;
+}
+
+/* Rythme volontairement irrégulier : l'écart avant une section change tous les trois blocs. */
+.section:nth-child(3n + 2) {
+  padding-block-start: var(--s-9);
+}
+
+.section:nth-child(3n) {
+  padding-block-start: var(--s-10);
+}
+
+.section-tete {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--s-4);
+  align-items: baseline;
+  margin-block-end: var(--s-6);
+}
+
+/* Numéro de section : romain, encre, chiffres alignés. */
+.num {
+  font-family: var(--font-serif);
+  font-style: normal;
+  font-weight: var(--fw-folio);
+  font-size: var(--t-h3);
+  line-height: 1;
+  color: var(--texte-folio);
+  font-variant-numeric: var(--chiffres-tableau);
+}
+
+.resume {
+  grid-column: 2;
+  margin: var(--s-3) 0 0;
+  color: var(--color-encre-douce);
+  max-inline-size: var(--colonne-lecture);
+}
+
+.section-corps {
+  display: grid;
+  grid-template-columns: minmax(0, var(--colonne-lecture));
+  justify-content: start;
+}
+
+.section-corps > * {
+  grid-column: 1;
+}
+
+/* Colonne de lecture (classe .lecture de design-ui : justification, césure, chiffres à l'ancienne dès 45 rem).
+   La largeur reste celle de la grille ; les blocs qui ne sont pas du texte courant restent alignés à gauche. */
+.section-corps.lecture {
+  max-inline-size: none;
+}
+
+.section-corps :is(.encadre, .mini-grille, .tableau-bloc, .photo, .appel, .donnee-a-verifier > .mention-a-verifier) {
+  text-align: start;
+  hyphens: manual;
+}
+
+@media (min-width: 80rem) {
+  .section-corps {
+    grid-template-columns: minmax(0, var(--colonne-lecture)) minmax(9rem, 1fr);
+    column-gap: var(--s-7);
+  }
+}
+
+.section-corps > p:last-child,
+.section-corps > ul:last-child,
+.section-corps > ol:last-child {
+  margin-bottom: 0;
+}
+
+/* Le préréglage de Tailwind retire les puces : on les rend dans le texte de lecture. */
+.section-corps ul,
+.encadre-corps ul {
+  padding-inline-start: 1.25em;
+  list-style: disc;
+}
+
+.section-corps ol,
+.encadre-corps ol {
+  padding-inline-start: 1.5em;
+  list-style: decimal;
+}
+
+.section-corps li {
+  margin-block-end: var(--s-2);
+}
+
+.section-corps li::marker {
+  color: var(--color-or-encre);
+}
+
+/* ---------- Appel (lien vers une sous-page) ---------- */
+.appel {
+  margin: var(--s-5) 0 0;
+  padding-block-start: var(--s-3);
+  border-top: 1px solid var(--color-filet);
+  font-size: 1.0625rem;
+}
+
+/* ---------- Encadré « Info officielle » ---------- */
+.encadre {
+  margin-block: var(--s-6);
+  padding: var(--s-5);
+  background: var(--color-papier-2);
+  border: 1px solid var(--color-filet);
+  border-top: 3px double var(--color-or-encre);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.encadre[data-variante="conseil"] {
+  border-top: 1px solid var(--color-encre);
+}
+
+.encadre[data-variante="a-confirmer"] {
+  border-top: 3px double var(--color-or-encre);
+}
+
+.encadre[data-variante="exemple"] {
+  border-style: dashed;
+}
+
+.encadre-tete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-1) var(--s-5);
+  margin-block-end: var(--s-3);
+  font-family: var(--font-sans);
+}
+
+.encadre-etiquette {
+  margin: 0;
+  font-size: var(--t-label);
+  font-weight: var(--fw-fort);
+  letter-spacing: var(--ls-surtitre);
+  text-transform: uppercase;
+  color: var(--color-or-encre);
+}
+
+.encadre-date {
+  margin: 0;
+  font-size: var(--t-credit);
+  color: var(--color-encre-douce);
+  font-variant-numeric: var(--chiffres-tableau);
+}
+
+.encadre-corps > :last-child {
+  margin-bottom: 0;
+}
+
+.encadre-liens {
+  margin: var(--s-4) 0 0;
+  padding: var(--s-3) 0 0;
+  list-style: none;
+  border-top: 1px solid var(--color-filet);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+}
+
+.encadre-liens li {
+  margin: 0;
+}
+
+.encadre-liens a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+}
+
+.domaine {
+  margin-inline-start: var(--s-2);
+  color: var(--color-encre-douce);
+  font-size: var(--t-credit);
+}
+
+.encadre a:visited {
+  text-decoration-style: dotted;
+}
+
+/* ---------- Mini-grille (repères en colonnes, filet en tête : pas de cartes) ---------- */
+.mini-grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: var(--s-5) var(--gouttiere);
+  margin-block: var(--s-6);
+  padding-block-start: var(--s-4);
+  border-top: 1px solid var(--color-encre);
+}
+
+.mini-grille-item h3 {
+  margin-block-end: var(--s-2);
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+
+.mini-grille-item p {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--color-encre-douce);
+}
+
+/* ---------- Tableaux de tarifs ---------- */
+.tableau-bloc {
+  margin-block: var(--s-6);
+}
+
+.tableau {
+  max-inline-size: 100%;
+}
+
+.tableau[data-defilant] {
+  overflow-x: auto;
+}
+
+.tableau table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  font-variant-numeric: var(--chiffres-tableau);
+}
+
+.tableau caption {
+  caption-side: top;
+  text-align: start;
+  padding-block-end: var(--s-3);
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--color-encre-douce);
+}
+
+.tableau th,
+.tableau td {
+  padding: var(--s-3) var(--s-4) var(--s-3) 0;
+  text-align: start;
+  vertical-align: baseline;
+  border-bottom: 1px solid var(--color-filet);
+}
+
+.tableau thead th {
+  font-size: var(--t-label);
+  font-weight: var(--fw-fort);
+  letter-spacing: var(--ls-surtitre);
+  text-transform: uppercase;
+  color: var(--color-encre);
+  border-bottom: var(--filet-fort) solid var(--color-encre);
+  white-space: nowrap;
+}
+
+.tableau tbody th {
+  font-weight: var(--fw-fort);
+}
+
+.tableau td[data-num="oui"] {
+  text-align: end;
+  white-space: nowrap;
+}
+
+/* Survol d'une ligne : filet d'encre sous la ligne, pas de fond. */
+@media (hover: hover) {
+  .tableau tbody tr:hover > * {
+    border-bottom-color: var(--color-encre);
+  }
+}
+
+/* Tableau défilant : première colonne collante pour garder le repère. */
+.tableau[data-defilant] tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  background: var(--color-papier);
+}
+
+.tableau-pied {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-3) var(--s-5);
+  margin-block-start: var(--s-3);
+}
+
+.tableau-note {
+  margin: 0;
+  max-inline-size: 38rem;
+  font-family: var(--font-sans);
+  font-size: var(--t-credit);
+  color: var(--color-encre-douce);
+}
+
+/* Tableau large sous 40 rem : une carte par ligne, empilée, sans défilement horizontal caché.
+   L'en-tête de colonnes est masqué visuellement (reste lu) ; chaque cellule rappelle son intitulé (data-label). */
+@media (max-width: 39.9375rem) {
+  .tableau[data-empile] {
+    overflow-x: visible;
+  }
+
+  .tableau[data-empile] :is(table, tbody, tr, th, td) {
+    display: block;
+    inline-size: auto;
+  }
+
+  .tableau[data-empile] thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .tableau[data-empile] tbody tr {
+    padding-block: var(--s-4);
+    border-bottom: var(--filet-fort) solid var(--color-encre);
+  }
+
+  .tableau[data-empile] tbody tr:first-child {
+    border-top: var(--filet-fort) solid var(--color-encre);
+  }
+
+  .tableau[data-empile] tbody th {
+    position: static;
+    padding: 0 0 var(--s-2);
+    border-bottom: 0;
+    background: none;
+    font-family: var(--font-serif);
+    font-size: 1.375rem;
+    line-height: 1.2;
+  }
+
+  .tableau[data-empile] td {
+    display: grid;
+    grid-template-columns: minmax(6.5rem, 38%) minmax(0, 1fr);
+    column-gap: var(--s-3);
+    padding: var(--s-1) 0;
+    border-bottom: 0;
+    text-align: start;
+    white-space: normal;
+  }
+
+  .tableau[data-empile] td::before {
+    content: attr(data-label);
+    font-size: var(--t-label);
+    font-weight: var(--fw-fort);
+    letter-spacing: var(--ls-surtitre);
+    text-transform: uppercase;
+    color: var(--color-encre-douce);
+  }
+
+  @media (hover: hover) {
+    .tableau[data-empile] tbody tr:hover > * {
+      border-bottom-color: transparent;
+    }
+  }
+}
+
+/* ---------- Tampon de vérification : rectangle à double filet, sans cercle ni barre ---------- */
+.tampon {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  margin: 0;
+  padding: var(--s-2) var(--s-3);
+  border: var(--filet-tampon);
+  font-family: var(--font-sans);
+  font-size: var(--t-label);
+  font-weight: var(--fw-fort);
+  line-height: var(--lh-label);
+  letter-spacing: var(--ls-surtitre);
+  text-transform: uppercase;
+  color: var(--color-or-encre);
+  font-variant-numeric: var(--chiffres-tableau);
+}
+
+.tampon-source {
+  font-weight: var(--fw-normal);
+}
+
+@media (forced-colors: active) {
+  .tampon {
+    border-color: CanvasText;
+    color: CanvasText;
+  }
+}
+
+/* ---------- Crédits photos ---------- */
+.credits {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.credits li {
+  margin: 0;
+  padding-block: var(--s-4);
+  border-bottom: 1px solid var(--color-filet);
+}
+
+.credits li:target {
+  background: var(--color-papier-2);
+  outline: var(--focus-largeur) solid var(--color-nuit);
+  outline-offset: 0;
+}
+
+.credits p {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+}
+
+.credit-titre {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.125rem;
+  margin-block-end: var(--s-1);
+}

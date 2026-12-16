@@ -1,0 +1,53 @@
+{
+  "gabarit": "rubrique",
+  "statut": "brouillon",
+  "surtitre": "Chapitre 01",
+  "titre": "Préparer son voyage à Londres",
+  "chapo": "Pièce d’identité, autorisation d’entrée si elle te concerne, monnaie, prises : la liste, dans l’ordre, avec les liens officiels.",
+  "photoEntete": "tower-bridge-aube",
+  "sections": [
+    {
+      "id": "documents",
+      "titre": "Documents",
+      "blocs": [
+        { "type": "paragraphe", "texte": "Les règles d’entrée dépendent de ta nationalité et du document avec lequel tu voyages. Elles changent : la source qui fait foi est le site officiel du gouvernement britannique." },
+        { "type": "appel", "libelle": "Passeport ou carte d’identité : le détail", "route": "passeport-identite" }
+      ]
+    },
+    {
+      "id": "eta",
+      "titre": "L’ETA",
+      "blocs": [
+        {
+          "type": "encadre",
+          "variante": "officiel",
+          "blocs": [
+            { "type": "paragraphe", "texte": "Les voyageurs français, adultes, enfants et bébés, doivent avoir une ETA pour entrer au Royaume-Uni." }
+          ],
+          "liens": [{ "libelle": "Demander ou vérifier l’ETA", "url": "https://www.gov.uk/eta/apply" }],
+          "verification": { "statut": "a-verifier", "source": "https://www.gov.uk/eta/apply", "note": "Relevé du 2026-12-16 via service-public.gouv.fr et info.gouv.fr (confiance élevée), page gov.uk non lue en entier. Indicatif, vérifie sur le site officiel." }
+        },
+        { "type": "appel", "libelle": "ETA pour Londres : qui doit la demander, et où", "route": "eta-londres" }
+      ]
+    },
+    {
+      "id": "periode",
+      "titre": "Choisir sa période",
+      "blocs": [
+        {
+          "type": "paragraphe",
+          "texte": "Chaque saison a ses avantages et ses contraintes. Le détail, saison par saison, est dans la page dédiée.",
+          "verification": { "statut": "a-verifier", "note": "Texte conservé : il renvoie vers la page « Quand partir », qui n’a pas encore de contenu vérifié. À republier quand cette page le sera." }
+        },
+        { "type": "appel", "libelle": "Quand partir à Londres", "route": "quand-partir" }
+      ]
+    },
+    { "id": "meteo", "titre": "Météo", "blocs": [] },
+    { "id": "monnaie", "titre": "Monnaie et paiement", "blocs": [] },
+    { "id": "prises", "titre": "Prises électriques", "blocs": [] },
+    { "id": "budget", "titre": "Budget", "blocs": [] },
+    { "id": "applis", "titre": "Applis utiles", "blocs": [] },
+    { "id": "checklist", "titre": "Ma checklist", "blocs": [{ "type": "checklist" }] }
+  ],
+  "suite": { "libelle": "Suite : les transports", "route": "transports" }
+}

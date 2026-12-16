@@ -1,0 +1,73 @@
+[
+  {
+    "id": "westminster-crepuscule",
+    "fichier": "westminster-crepuscule-chensiyuan.jpg",
+    "alt": "Le palais de Westminster et la tour de l'horloge, illuminés au crépuscule, au bord de la Tamise.",
+    "legende": "Le palais de Westminster au crépuscule, au bord de la Tamise.",
+    "titre": "Palais de Westminster au crépuscule",
+    "auteur": "chensiyuan",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:1_westminster_palace_panorama_2012_dusk.jpg",
+    "modifications": "Image modifiée : recadrage (paysage 16:9 et portrait 4:5) et redimensionnement, réencodage AVIF/WebP/JPEG. Sans étalonnage.",
+    "pointFocal": { "x": 60, "y": 50 },
+    "ratioPaysage": "16:9",
+    "verification": { "statut": "a-verifier", "source": "https://commons.wikimedia.org/wiki/File:1_westminster_palace_panorama_2012_dusk.jpg", "note": "Licence à revérifier sur la page Commons à la date d'intégration. Vue unique en HDR (non assemblée) selon la page : validation de Jonathan demandée (point « panorama »)." }
+  },
+  {
+    "id": "tower-bridge-crepuscule",
+    "fichier": "tower-bridge-crepuscule-diliff.jpg",
+    "alt": "Tower Bridge illuminé sous un ciel bleu nuit.",
+    "legende": "Tower Bridge au crépuscule, sous un ciel bleu nuit.",
+    "titre": "Tower Bridge au crépuscule",
+    "auteur": "Diliff",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.fr",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tower_bridge_London_Twilight_-_November_2006.jpg",
+    "modifications": "Image modifiée : recadrage (paysage 3:2 et portrait 4:5) et redimensionnement, réencodage AVIF/WebP/JPEG. Sans étalonnage.",
+    "pointFocal": { "x": 50, "y": 45 },
+    "verification": { "statut": "a-verifier", "source": "https://commons.wikimedia.org/wiki/File:Tower_bridge_London_Twilight_-_November_2006.jpg", "note": "Licence à revérifier sur la page Commons à la date d'intégration." }
+  },
+  {
+    "id": "tower-bridge-aube",
+    "fichier": "tower-bridge-aube-fuzzypiggy.jpg",
+    "alt": "Tower Bridge illuminé à l'aube, reflété dans l'eau de la Tamise.",
+    "legende": "Tower Bridge à l'aube, à l'heure bleue.",
+    "titre": "Tower Bridge à l'aube",
+    "auteur": "Fuzzypiggy",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.fr",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tower_Bridge_at_Dawn.jpg",
+    "modifications": "Image modifiée : recadrage (paysage 3:2 et portrait 4:5) et redimensionnement, réencodage AVIF/WebP/JPEG. Sans étalonnage.",
+    "pointFocal": { "x": 50, "y": 45 },
+    "verification": { "statut": "a-verifier", "source": "https://commons.wikimedia.org/wiki/File:Tower_Bridge_at_Dawn.jpg", "note": "Licence à revérifier sur la page Commons à la date d'intégration." }
+  },
+  {
+    "id": "bus-routemaster",
+    "fichier": "bus-routemaster-vintage-fan-5678.jpg",
+    "alt": "Bus Routemaster rouge à deux étages, dans une rue de Londres bordée d'immeubles en brique.",
+    "legende": "Un Routemaster rouge, route 9, dans une rue du centre de Londres.",
+    "titre": "Bus Routemaster rouge à Londres",
+    "auteur": "Vintage Fan 5678",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:AEC_Routemaster_RM1562_(562_CLT)_on_Heritage_Route_9,_London_near_Whitechapel_(March_2013).jpg",
+    "modifications": "Image modifiée : recadrage (paysage 3:2 et portrait 4:5) et redimensionnement, réencodage AVIF/WebP/JPEG. Sans étalonnage.",
+    "pointFocal": { "x": 54, "y": 50 },
+    "verification": { "statut": "a-verifier", "source": "https://commons.wikimedia.org/wiki/File:AEC_Routemaster_RM1562_(562_CLT)_on_Heritage_Route_9,_London_near_Whitechapel_(March_2013).jpg", "note": "Licence à revérifier sur la page Commons à la date d'intégration." }
+  },
+  {
+    "id": "elizabeth-line",
+    "fichier": "elizabeth-line-ladyjeta1.jpg",
+    "alt": "Rame blanche et violette de l'Elizabeth line, à quai, destination Paddington affichée.",
+    "legende": "Une rame Class 345 de l'Elizabeth line, à quai.",
+    "titre": "Rame Elizabeth line Class 345",
+    "auteur": "LadyJetA1",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Elizabeth_Line_Class_345_EMU.jpg",
+    "modifications": "Image modifiée : recadrage (paysage 3:2 et portrait 4:5) et redimensionnement, réencodage AVIF/WebP/JPEG. Sans étalonnage.",
+    "pointFocal": { "x": 42, "y": 50 },
+    "verification": { "statut": "a-verifier", "source": "https://commons.wikimedia.org/wiki/File:Elizabeth_Line_Class_345_EMU.jpg", "note": "Licence à revérifier sur la page Commons à la date d'intégration." }
+  }
+]

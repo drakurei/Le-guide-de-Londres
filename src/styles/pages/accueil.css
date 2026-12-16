@@ -1,0 +1,343 @@
+/*
+ * Accueil : couverture (Westminster au crépuscule), mot d'ouverture, interlude plein écran, accroche de défilement.
+ * Les chapitres, le sommaire final et « À paraître » sont dans composants/cartes.css.
+ * Un seul voile sur la couverture (un dégradé, une couche). Le titre pose sur l'eau, sous la ligne d'horizon ;
+ * le palais éclairé reste libre. Hauteur : écran moins 7 rem, pour que le mot d'ouverture dépasse (plus de vide).
+ * Propriétaire : front-html-css. Contraste du texte sur la photo : à mesurer sur le rendu réel à 1440 et 390 px.
+ */
+
+/* ---------- Couverture ---------- */
+.couverture {
+  --focus: var(--color-papier);
+  --focus-halo: var(--color-nuit);
+  --souligne: var(--color-or);
+  --t-couverture: clamp(3rem, 1rem + 5.6vw, 6.25rem);   /* titre de couverture : 48 à 100 px, sur deux lignes à 1440 px */
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-block-size: max(32rem, 100vh);
+  min-block-size: max(32rem, 100svh);
+  background: var(--color-nuit);
+  color: var(--color-papier);
+  overflow: clip;
+}
+
+/* Le conteneur déborde en haut de 8 % : la parallaxe légère (animations.css, 6 % de sa hauteur) ne découvre aucun vide.
+   Calé en bas (object-position 100 %) : l'horizon monte, l'eau occupe le bas de la couverture. */
+.couverture-image {
+  position: absolute;
+  inset: -8% 0 0;
+}
+
+.couverture-image .photo,
+.couverture-image picture,
+.couverture-image img {
+  block-size: 100%;
+}
+
+.couverture-image img {
+  object-position: 64% 100%;
+}
+
+/* Le crédit complet est composé sous le bandeau (.couverture-credit) : le figcaption de <Photo> est masqué ici. */
+.couverture-image figcaption {
+  display: none;
+}
+
+/* Le seul voile : une couche, un dégradé. Palier haut léger (lisibilité du menu sur le ciel clair) à retirer
+   si la mesure de contraste le permet ; bas profond, sous le titre. */
+.couverture-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--color-nuit) 42%, transparent) 0,
+    transparent 18%,
+    transparent 44%,
+    color-mix(in srgb, var(--color-nuit) 82%, transparent) 100%
+  );
+  pointer-events: none;
+}
+
+.couverture-texte {
+  grid-row: 1;
+  align-self: end;
+  position: relative;
+  z-index: var(--z-contenu);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--s-5);
+  inline-size: 100%;
+  max-inline-size: var(--largeur-max);
+  margin-inline: auto;
+  padding: 7rem var(--marge) var(--s-6);
+}
+
+.couverture h1 {
+  grid-area: auto;
+  margin: 0;
+  font-size: var(--t-couverture);
+  overflow-wrap: break-word;
+}
+
+.couverture .chapo {
+  margin: 0;
+  max-inline-size: 34ch;
+  font-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
+  line-height: var(--lh-chapo);
+  color: var(--color-papier);
+}
+
+.couverture a {
+  color: var(--color-papier);
+}
+
+.couverture-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-6);
+}
+
+/* Pied de couverture : bandeau de numéro puis crédit sur une ligne. */
+.couverture-pied {
+  grid-row: 2;
+  position: relative;
+  z-index: var(--z-contenu);
+  inline-size: 100%;
+  max-inline-size: var(--largeur-max);
+  margin-inline: auto;
+  padding: 0 var(--marge) var(--s-3);
+}
+
+.couverture-bandeau {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-1) var(--s-5);
+  padding-block: var(--s-1);
+  border-top: var(--filet-fin) solid var(--filet-sombre);
+}
+
+.couverture-bandeau p {
+  margin: 0;
+}
+
+.couverture-defiler {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-block-size: var(--cible-min);
+  text-decoration: none;
+}
+
+.couverture-credit {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--t-credit);
+  line-height: var(--lh-credit);
+  letter-spacing: var(--ls-credit);
+  color: var(--color-brume);
+}
+
+.couverture-credit a {
+  color: inherit;
+}
+
+@media (hover: hover) {
+  .couverture-credit a:hover {
+    color: var(--color-papier);
+  }
+}
+
+/* Mobile et tablette : texte empilé, voile plus profond, crédit autorisé à passer à la ligne. */
+@media (max-width: 74.9999rem) {
+  .couverture-image::after {
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-nuit) 42%, transparent) 0,
+      transparent 18%,
+      transparent 28%,
+      color-mix(in srgb, var(--color-nuit) 90%, transparent) 100%
+    );
+  }
+}
+
+@media (max-width: 44.9999rem) {
+  .couverture-texte {
+    padding-block-start: 6rem;
+  }
+  .couverture-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .couverture-actions .bouton {
+    inline-size: 100%;
+  }
+  .couverture-chapitres {
+    display: none;
+  }
+}
+
+@media (min-width: 45rem) {
+  .couverture-credit {
+    text-align: end;
+    white-space: nowrap;
+  }
+}
+
+/* Grand écran : titre et boutons à gauche, chapô à droite ; tout le bloc sous l'horizon. */
+@media (min-width: 75rem) {
+  .couverture-texte {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+    grid-template-areas:
+      "titre chapo"
+      "actions chapo";
+    column-gap: var(--s-8);
+    align-items: end;
+  }
+  .couverture h1 {
+    grid-area: titre;
+  }
+  .couverture .chapo {
+    grid-area: chapo;
+    align-self: end;
+  }
+  .couverture-actions {
+    grid-area: actions;
+  }
+}
+
+/* ---------- Mot d'ouverture (patron L4 : note de marge à gauche, corps colonnes 4-10) ---------- */
+.ouverture {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-6) var(--gouttiere);
+  max-inline-size: var(--largeur-max);
+  margin: var(--s-8) auto var(--s-9);
+  padding-inline: var(--marge);
+}
+
+.ouverture-corps {
+  max-inline-size: 30em;
+  font-size: var(--t-chapo);
+  line-height: var(--lh-chapo);
+}
+
+/* Lettrine : classe `.lettrine` posée sur le premier paragraphe (rendu dans tokens.css, romaine, encre, sans espace parasite). */
+
+/* Note de marge : ni fond, ni boîte. Un filet de 2 rem, une étiquette, deux lignes. */
+.ouverture-marge .encadre[data-variante] {
+  margin-block: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  font-size: 0.9375rem;
+}
+
+.ouverture-marge .encadre[data-variante]::before {
+  content: "";
+  display: block;
+  inline-size: 2rem;
+  margin-block-end: var(--s-3);
+  border-top: var(--filet-fort) solid var(--color-encre);
+}
+
+@media (min-width: 60rem) {
+  .ouverture {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .ouverture-marge {
+    grid-column: 1 / 4;
+    grid-row: 1;
+    align-self: start;
+    padding-block-start: 0.6em;
+  }
+  .ouverture-corps {
+    grid-column: 4 / 11;
+    grid-row: 1;
+  }
+}
+
+/* ---------- Interlude : page plein écran, photo seule ----------
+   Aucun texte sur la photo : légende italique et crédit dans un bloc nuit plein collé au coin bas-droit
+   (papier sur nuit 16,3:1 ; brume sur nuit 10,3:1). Sur mobile et tablette, le bloc prend toute la largeur en bas. */
+.interlude {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  box-sizing: border-box;
+  min-block-size: 100vh;
+  min-block-size: 100svh;
+  background: var(--color-nuit);
+  overflow: clip;
+  scroll-snap-align: start;
+}
+
+.interlude-image {
+  position: absolute;
+  inset: 0;
+}
+
+.interlude-image .photo {
+  position: relative;
+  block-size: 100%;
+}
+
+.interlude-image picture,
+.interlude-image img {
+  block-size: 100%;
+}
+
+.interlude-image img {
+  object-fit: cover;
+  object-position: 50% 55%;
+}
+
+.interlude-image .photo figcaption {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  margin: 0;
+  padding: var(--s-4) var(--marge);
+  background: var(--color-nuit);
+  color: var(--color-brume);
+}
+
+.interlude-image .photo-legende {
+  font-size: var(--t-chapo);
+  line-height: var(--lh-chapo);
+  color: var(--color-papier);
+}
+
+@media (min-width: 60rem) {
+  .interlude-image .photo figcaption {
+    inset-inline: auto 0;
+    inline-size: 32rem;
+    max-inline-size: 100%;
+    padding: var(--s-5);
+  }
+}
+
+@media (max-width: 59.9375rem) {
+  .interlude-image .photo-credit,
+  .interlude-image .photo-mention,
+  .interlude-image .photo-lien-credits {
+    font-size: 1rem;
+  }
+}
+
+/* ---------- Défilement par pages : accroche de proximité, jamais obligatoire ---------- */
+html:has(body[data-gabarit="accueil"]) {
+  scroll-snap-type: y proximity;
+  scroll-padding-top: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(body[data-gabarit="accueil"]) {
+    scroll-snap-type: none;
+  }
+}
