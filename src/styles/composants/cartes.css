@@ -721,6 +721,7 @@
 @media (min-width: 60rem) {
   /* Titre à gauche, chapô à droite sur sa ligne de base (comme le chapitre 02), la ligne sur toute la largeur. */
   .a-paraitre {
+    --t-station: min(2.5rem, 3.6vw);   /* cinq stations de front : chaque nom tient sur une ligne dès 960 px */
     grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
     column-gap: var(--gouttiere);
     row-gap: var(--s-10);
