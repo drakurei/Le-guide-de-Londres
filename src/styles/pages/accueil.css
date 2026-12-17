@@ -166,6 +166,21 @@
   }
 }
 
+/* Téléphone : le titre passe sur la façade éclairée, le voile monte plus tôt pour qu'il reste lisible. */
+@media (max-width: 44.9999rem) {
+  .couverture-image::after {
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-nuit) 42%, transparent) 0,
+      transparent 16%,
+      transparent 26%,
+      color-mix(in srgb, var(--color-nuit) 66%, transparent) 46%,
+      color-mix(in srgb, var(--color-nuit) 78%, transparent) 64%,
+      color-mix(in srgb, var(--color-nuit) 92%, transparent) 100%
+    );
+  }
+}
+
 @media (max-width: 44.9999rem) {
   .couverture-texte {
     padding-block-start: 6rem;
@@ -217,7 +232,8 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--s-6) var(--gouttiere);
   max-inline-size: var(--largeur-max);
-  margin: var(--s-8) auto var(--s-9);
+  margin: var(--s-9) auto;
+  scroll-margin-block-start: calc(var(--hauteur-entete-reduite) + var(--s-6));   /* « Lire » : jamais sous l'en-tête fixe */
   padding-inline: var(--marge);
 }
 
@@ -328,6 +344,12 @@
   .interlude-image .photo-lien-credits {
     font-size: 1rem;
   }
+}
+
+/* Les pages pleines se touchent : pas de bande papier entre le sommaire, la checklist et le pied. */
+body[data-gabarit="accueil"] .pied,
+.toc + .bloc-checklist {
+  margin-block-start: 0;
 }
 
 /* ---------- Défilement par pages : accroche de proximité, jamais obligatoire ---------- */

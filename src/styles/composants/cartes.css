@@ -78,7 +78,7 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-columns: [bleed-start] var(--pad) [contenu-start] minmax(0, 1fr) [contenu-fin] var(--pad) [bleed-end];
+  grid-template-columns: [bleed-start] var(--pad) [contenu-start] minmax(0, 1fr) [contenu-end] var(--pad) [bleed-end];
   box-sizing: border-box;
   min-block-size: 100vh;
   min-block-size: 100svh;
@@ -369,12 +369,17 @@
   }
   .chapitre[data-composition="nuit"] {
     row-gap: var(--s-5);
+    padding-block-end: 5rem;   /* le bouton « Haut de page » ne recouvre pas le chapô */
   }
   .chapitre[data-composition="nuit"] .chapitre-numero {
     font-size: clamp(4.5rem, 3rem + 14vw, 7.5rem);
   }
   .chapitre[data-composition="nuit"] .chapitre-chapo {
     max-inline-size: 34ch;
+  }
+  /* Titre sur plusieurs lignes : l'interligne laisse passer le soulignement sans toucher les accents. */
+  .chapitre[data-composition="nuit"] h3 {
+    line-height: 1.14;
   }
   .chapitre-image .photo figcaption,
   .chapitre-image .photo-legende,
@@ -392,7 +397,7 @@
   gap: var(--s-5) var(--gouttiere);
   max-inline-size: var(--largeur-max);
   margin-inline: auto;
-  padding: var(--s-8) var(--marge);
+  padding: var(--s-9) var(--marge);
   scroll-snap-align: start;
 }
 
@@ -446,6 +451,7 @@
 
 .toc-nature {
   flex: none;
+  align-self: last baseline;   /* sur deux lignes, la flèche suit les pointillés */
   color: var(--color-encre-douce);
 }
 
@@ -479,9 +485,6 @@
 }
 
 @media (max-width: 59.9375rem) {
-  .toc {
-    padding-block-start: 6rem;
-  }
   .toc-nature {
     font-size: 1rem;
     text-transform: none;
@@ -603,6 +606,7 @@
 /* ---------- À paraître : dernière page, plein écran nuit, ligne de métro des prochains numéros ---------- */
 .a-paraitre {
   --demi-largeur: calc(var(--largeur-max) / 2);
+  --t-station: clamp(1.75rem, 1.2rem + 2.4vw, 2.5rem);
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -621,36 +625,7 @@
   --focus-halo: var(--color-nuit);
 }
 
-/* Cocarde décorative qui déborde en haut à droite : anneau rouge et barre nuit filetée d'or. */
-.a-paraitre::before,
-.a-paraitre::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  pointer-events: none;
-}
-.a-paraitre::before {
-  --d: clamp(14rem, 34vw, 30rem);
-  inline-size: var(--d);
-  block-size: var(--d);
-  inset-block-start: calc(var(--d) / -3);
-  inset-inline-end: calc(var(--d) / -4);
-  border: calc(var(--d) / 6) solid var(--color-rouge);
-  border-radius: 50%;
-  opacity: 0.9;
-}
-.a-paraitre::after {
-  --d: clamp(14rem, 34vw, 30rem);
-  inline-size: calc(var(--d) * 1.35);
-  block-size: calc(var(--d) / 4.2);
-  inset-block-start: calc(var(--d) / 2.6 - var(--d) / 8.4);
-  inset-inline-end: calc(var(--d) / -4 - var(--d) * 0.175);
-  background: var(--color-nuit);
-  border-block: var(--filet-fort) solid var(--color-or);
-}
-
 .a-paraitre > h2 {
-  max-inline-size: 9ch;
   font-size: clamp(3.5rem, 1rem + 11vw, 10rem);
   font-weight: var(--fw-display);
   font-style: italic;
@@ -680,7 +655,8 @@
 .a-paraitre-liste::before {
   content: "";
   position: absolute;
-  inset-block: 0.55rem 0.55rem;
+  /* La ligne s'arrête au terminus : hauteur d'une station (numéro, écart, nom) moins le centre du rond. */
+  inset-block: 0.75rem calc(1.1rem + var(--s-1) + 1.1 * var(--t-station) - 0.75rem);
   inset-inline-start: 0.55rem;
   inline-size: 0;
   border-inline-start: 3px solid var(--color-or);
@@ -691,7 +667,7 @@
   counter-increment: station;
   display: grid;
   gap: var(--s-1);
-  font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.5rem);
+  font-size: var(--t-station);
   font-style: italic;
   line-height: 1.1;
   letter-spacing: var(--ls-h2);
@@ -732,7 +708,7 @@
     .a-paraitre-liste::before {
       animation: ligne-trace-v linear both;
       animation-timeline: view();
-      animation-range: entry 20% cover 50%;
+      animation-range: entry 15% entry 100%;
     }
     @media (min-width: 60rem) {
       .a-paraitre-liste::before {
@@ -743,17 +719,27 @@
 }
 
 @media (min-width: 60rem) {
+  /* Titre à gauche, chapô à droite sur sa ligne de base (comme le chapitre 02), la ligne sur toute la largeur. */
   .a-paraitre {
-    gap: var(--s-9);
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    column-gap: var(--gouttiere);
+    row-gap: var(--s-10);
+  }
+  .a-paraitre .chapo {
+    align-self: last baseline;
+  }
+  .a-paraitre > h2 {
+    align-self: last baseline;
   }
   .a-paraitre-liste {
+    grid-column: 1 / -1;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: var(--gouttiere);
     padding: var(--s-7) 0 0;
   }
   .a-paraitre-liste::before {
     inset-block: 0.55rem auto;
-    inset-inline: 0;
+    inset-inline: 0 calc((100% - 4 * var(--gouttiere)) / 5 - 0.55rem);
     inline-size: auto;
     block-size: 0;
     border-inline-start: 0;

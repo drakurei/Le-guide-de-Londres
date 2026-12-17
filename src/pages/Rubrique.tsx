@@ -30,7 +30,8 @@ export function Rubrique({ ctx, page }: { ctx: ContextePage; page: PageRubrique 
     <Gabarit ctx={ctx}>
       <EnTeteRubrique ctx={ctx} page={page} />
 
-      <div className="rubrique-corps">
+      {/* Sans sommaire (moins de deux sections), une seule colonne : sinon le contenu tombe dans la colonne étroite. */}
+      <div className="rubrique-corps" data-mise={sections.length < 2 ? 'simple' : undefined}>
         <SommaireLateral sections={sections} />
         <div className="contenu">
           {sections.map((s, i) => (
@@ -44,7 +45,7 @@ export function Rubrique({ ctx, page }: { ctx: ContextePage; page: PageRubrique 
 
       {sousPages.length > 0 && (
         <nav className="dans-ce-chapitre" aria-labelledby="titre-dans-ce-chapitre">
-          <h2 id="titre-dans-ce-chapitre">Dans ce chapitre</h2>
+          <h2 id="titre-dans-ce-chapitre">Les pages de ce chapitre</h2>
           <ol className="index">
             {sousPages.map(({ route, href, page: p }, i) => (
               <EntreeIndex key={route.id} numero={i + 1} href={href} titre={p?.titre ?? route.id}>

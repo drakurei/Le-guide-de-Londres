@@ -3,6 +3,8 @@
  * Couleurs : jetons seulement. Pas de rond, pas de couleur de ligne de réseau, pas d'ombre.
  */
 .schema {
+  box-sizing: border-box;
+  max-inline-size: calc(26rem + 2 * var(--s-5));   /* le cadre épouse le dessin (26rem) */
   margin-block: var(--s-6);
   padding: var(--s-5);
   background: var(--color-papier-2);

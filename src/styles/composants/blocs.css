@@ -15,6 +15,11 @@
   padding-block-start: 0;
 }
 
+/* Le texte ne touche pas le filet de la section suivante. */
+.section:not(:last-child) {
+  padding-block-end: var(--s-6);
+}
+
 /* Rythme volontairement irrégulier : l'écart avant une section change tous les trois blocs. */
 .section:nth-child(3n + 2) {
   padding-block-start: var(--s-9);
@@ -75,6 +80,11 @@
   .section-corps {
     grid-template-columns: minmax(0, var(--colonne-lecture)) minmax(9rem, 1fr);
     column-gap: var(--s-7);
+  }
+  /* Tableau à nombreuses colonnes : il prend toute la largeur, le texte courant garde la colonne de lecture. */
+  .section-corps > :has(> .tableau-bloc > .tableau[data-empile]),
+  .section-corps > .tableau-bloc:has(> .tableau[data-empile]) {
+    grid-column: 1 / -1;
   }
 }
 
@@ -313,7 +323,7 @@
     overflow-x: visible;
   }
 
-  .tableau[data-empile] :is(table, tbody, tr, th, td) {
+  .tableau[data-empile] :is(table, caption, tbody, tr, th, td) {
     display: block;
     inline-size: auto;
   }

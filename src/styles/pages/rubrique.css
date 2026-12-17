@@ -27,6 +27,15 @@
   margin-block-start: var(--s-6);
 }
 
+/* Sous-page sans numéro : le titre respire sous le fil d'Ariane. */
+.fil + h1 {
+  margin-block-start: var(--s-5);
+}
+
+.page-tete .surtitre + h1 {
+  margin-block-start: var(--s-3);
+}
+
 /* Numéro de chapitre : romain, encre, graisse folio (jamais or-encre sur une grande taille). */
 .folio {
   margin: var(--s-6) 0 var(--s-2);
@@ -110,13 +119,17 @@
   min-block-size: 2.75rem;
 }
 
-.fil li + li::before {
+/* Séparateur en fin d'élément : jamais de barre orpheline en début de ligne. */
+.fil li:not(:last-child)::after {
   content: "/";
   content: "/" / "";
   margin-inline: var(--s-2);
 }
 
 .fil a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--cible-min);
   color: var(--color-encre-douce);
 }
 

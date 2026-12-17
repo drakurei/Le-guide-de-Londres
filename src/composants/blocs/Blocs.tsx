@@ -36,8 +36,15 @@ const ETIQUETTES_ENCADRE = {
   exemple: 'Exemple',
 } as const;
 
-/** Cellule de montant seul ou de tiret : alignée à droite, chiffres tabulaires (une durée ou une phrase reste à gauche). */
-const CELLULE_NUMERIQUE = /^(?:[£€][\d\s.,]+|[\d\s.,]+[£€]|[—–-])$/;
+/** Cellule de montant seul : alignée à droite, chiffres tabulaires (une durée ou une phrase reste à gauche). */
+const MONTANT = /^(?:[£€][\d\s.,]+|[\d\s.,]+[£€])$/;
+const TIRET = /^[—–-]$/;
+
+/** Un tiret (« sans objet ») suit l'alignement de sa colonne : à droite seulement si elle contient des montants. */
+function celluleNumerique(lignes: string[][], cellule: string, colonne: number): boolean {
+  const texte = cellule.trim();
+  return MONTANT.test(texte) || (TIRET.test(texte) && lignes.some((l) => MONTANT.test((l[colonne] ?? '').trim())));
+}
 
 function estAVerifier(bloc: Bloc): boolean {
   return 'verification' in bloc && bloc.verification?.statut === 'a-verifier';
@@ -130,7 +137,7 @@ function UnBloc({ ctx, bloc, lettrine = false }: { ctx: ContextePage; bloc: Bloc
                           {c}
                         </th>
                       ) : (
-                        <td key={j} data-label={bloc.entetes[j]} data-num={CELLULE_NUMERIQUE.test(c.trim()) ? 'oui' : undefined}>
+                        <td key={j} data-label={bloc.entetes[j]} data-num={celluleNumerique(bloc.lignes, c, j) ? 'oui' : undefined}>
                           {c}
                         </td>
                       ),
